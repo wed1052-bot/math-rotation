@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>D.I.G.I.T | 용기 디자인 수학 실험실</title>
+<style>
+:root{--navy:#19395b;--teal:#148a85;--orange:#df8034;--bg:#f4f7fa;--muted:#67778a;--line:#d9e3eb}
+*{box-sizing:border-box}body{margin:0;font-family:'Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif;background:var(--bg);color:#202e3b}header{background:linear-gradient(115deg,#123b63,#117b81);color:white;padding:32px 22px}header .in{max-width:1080px;margin:auto}header h1{font-size:clamp(25px,4.2vw,37px);margin:6px 0 8px}header p{opacity:.91;margin:0;line-height:1.7}.tag{border:1px solid #ffffff75;background:#ffffff20;display:inline-block;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:bold}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 42px}nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}nav button{background:white;border:1px solid #cad8e2;color:#294861;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:700;font-size:14px}nav button.active{background:var(--navy);color:white;border-color:var(--navy)}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 3px 15px #173b5e0a;margin-bottom:16px}.card h2{margin:0 0 9px;font-size:20px}.card h3{margin:0 0 9px;font-size:16px}.card p{line-height:1.65}.muted{color:var(--muted);font-size:13px}.highlight{padding:12px 15px;border-left:4px solid var(--teal);background:#ecf7f6;border-radius:0 9px 9px 0;line-height:1.6;margin:12px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}.ctl label{display:block;font-size:12px;font-weight:bold;color:#52697e;margin-bottom:5px}.ctl input,.ctl select,select,textarea,input[type=text]{width:100%;padding:10px;border:1px solid #cbd9e2;border-radius:8px;font:inherit;background:white}.ctl input{font-size:16px}.btn{border:0;border-radius:9px;padding:11px 14px;background:var(--navy);color:white;font-weight:bold;cursor:pointer}.btn.accent{background:var(--teal)}.btn.secondary{background:#e5edf4;color:#244563}.btn:active{transform:translateY(1px)}.drawing{position:relative;border:1px dashed #c6d5de;background:linear-gradient(#fdfefe,#f8fbfe);border-radius:14px;height:259px;display:flex;align-items:center;justify-content:center}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 4px}.metric{background:#f2f6fa;padding:11px;border-radius:9px;text-align:center}.metric strong{font-size:19px;color:#135f84}.metric span{display:block;font-size:11px;color:#6e7d8b;margin-bottom:4px}.pill{background:#ecf6f6;color:#077b78;border-radius:99px;padding:4px 9px;font-size:12px;font-weight:bold}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formula{font-size:13px;color:#637583;margin:5px 0}.note{font-size:12px;color:#96622c;background:#fff6e8;padding:10px;border-radius:9px;line-height:1.65}.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cmp{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}.cmp strong{display:block;font-size:23px;color:var(--navy);margin:7px 0}.cmp small{font-size:12px;color:#667c8e}.simple-list{padding-left:20px;line-height:1.9}.choice{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice .option{border:1px solid #d8e2e9;background:white;border-radius:12px;padding:13px}.choice h4{margin:3px 0}.choice p{font-size:12px;color:#546779;margin:5px 0}.inpbox{margin:12px 0}.inpbox label{display:block;margin-bottom:5px;font-weight:bold;font-size:14px}textarea{resize:vertical;min-height:94px;line-height:1.65}.smalltextarea{min-height:66px}.refline{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.status{padding:10px 12px;border-radius:9px;background:#f1f7f9;border:1px solid #d7e9ed;line-height:1.6}.footer{margin-top:24px;color:#718295;font-size:12px;line-height:1.8}.num{display:inline-flex;background:#e1f0f1;color:#0b746e;border-radius:7px;width:28px;height:28px;align-items:center;justify-content:center;font-weight:bold;margin-right:7px}pre{white-space:pre-wrap;line-height:1.6;background:#f6f9fb;padding:14px;border-radius:10px;border:1px solid #e3ebef;font-family:inherit;font-size:13px}.scenario{background:#f8fbfe;border:1px solid #dbe6ef;border-radius:10px;padding:13px;margin:8px 0}.separator{border:0;border-top:1px solid var(--line);margin:15px 0}
+
+/* 1차시 - 관찰과 분류 */
+.obs-guide{border-radius:10px;border:1px solid #cde2e0;background:#f2faf9;padding:11px 13px;margin:12px 0;font-size:13px;line-height:1.65}
+.object-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.object-card{border:1px solid #d5e4ec;border-radius:13px;background:linear-gradient(160deg,#ffffff,#f7fbfc);padding:13px;text-align:center;min-width:0}
+.object-visual{height:95px;display:flex;align-items:center;justify-content:center;margin:2px 0 7px}
+.object-visual svg{width:87px;height:94px;overflow:visible}
+.object-card h4{font-size:15px;margin:0 0 5px}
+.object-card p{font-size:12px;color:var(--muted);margin:2px 0 9px}
+.object-card label{display:block;font-size:12px;color:#284c62;text-align:left;font-weight:700;margin-bottom:5px}
+.object-card select{font-size:13px;padding:8px;max-width:100%}
+.obs-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.obs-summary>div{background:#f3f7fa;border:1px solid #e1eaf0;border-radius:9px;padding:10px;text-align:center}
+.obs-summary strong{display:block;color:#166e79;font-size:20px}
+.obs-summary small{font-size:11px;color:#5b6e7f}
+.mini-question{background:#fff9ef;border-left:4px solid #e6a24a;padding:12px 15px;border-radius:0 8px 8px 0;line-height:1.6;margin:12px 0;font-size:14px}
+#observeExtra{margin-top:8px}
+#observeExtra .controls{grid-template-columns:1fr 1fr}
+.same-scale{font-size:12px;color:#3e6476;text-align:center;margin-top:0;font-weight:700}
+@media(max-width:740px){.object-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.object-card{padding:10px}.object-visual{height:75px}.object-visual svg{width:73px;height:74px}.obs-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.drawing{height:245px}}
+@media(max-width:740px){.grid,.choice,.compare{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:14px 10px} .card{padding:15px} nav button{padding:10px 11px} .metrics{gap:5px}.metric strong{font-size:17px}header{padding:22px 16px}}
+
+#pdfReport{display:none}
+.export-tip{margin-top:12px;padding:12px 14px;border:1px solid #bbd9d2;background:#f1fbf8;border-radius:9px;font-size:13px;line-height:1.8}
+#saveStatus{font-size:12px;color:#43666f;padding:4px 8px}
+.pdf-title{font-size:22px;color:#153d60;border-bottom:3px solid #147f80;padding-bottom:10px;margin:0 0 6px}
+.pdf-subtitle{font-size:12px;color:#587080;margin:0 0 18px}
+.pdf-group{border:1px solid #cddbe4;border-radius:9px;padding:10px 12px;margin:0 0 9px;break-inside:avoid;page-break-inside:avoid}
+.pdf-group h3{color:#0e666e;font-size:14px;margin:0 0 6px;border-bottom:1px solid #dce8ed;padding-bottom:5px}
+.pdf-line{margin:4px 0;font-size:11.5px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere}
+.pdf-line strong{font-weight:700;color:#213f51}
+.pdf-metrics{border-collapse:collapse;width:100%;margin:6px 0;font-size:11px}
+.pdf-metrics th,.pdf-metrics td{border:1px solid #cbd9e0;padding:5px 6px;text-align:left}
+.pdf-metrics th{background:#eef6f6}
+.pdf-footer{font-size:10px;color:#647988;border-top:1px solid #d0dbe3;padding-top:7px;margin-top:15px}
+@page{size:A4;margin:14mm 13mm}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:white!important}
+ body>header,main{display:none!important}
+ #pdfReport{display:block!important;position:static;width:100%;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#1b3143}
+ .pdf-group{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+ .pdf-metrics th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+</style></head><body>
+<header><div class="in"><span class="tag">중학교 1학년 · 입체도형의 겉넓이와 부피 · 4차시</span><h1>용기 디자인 수학 실험실</h1><p>우리 주변의 용기는 왜 모양이 다를까?<br>직접 분류하고, AI의 제안은 수학으로 검증하자.</p></div></header>
+<main><nav aria-label="수업 메뉴"><button class="active" data-tab="intro">1차시 · 관찰·질문</button><button data-tab="math">2차시 · 수학적 검증</button><button data-tab="ai">3차시 · AI·설계</button><button data-tab="share">4차시 · 발표·성찰</button></nav>
+<section id="intro" class="panel active">
+ <div class="card"><h2><span class="num">1</span>우리 주변의 용기는 왜 이렇게 생겼을까?</h2>
+<p>음료뿐 아니라 샴푸·세제·과자 용기도 자세히 살펴보자. <strong>닮은 입체도형으로 분류</strong>하고, 모양이 다른 이유를 추측해 보자.</p>
+<div class="obs-guide">🔎 <strong>탐정 미션</strong> — 용기는 모두 원기둥일까? 음료도 캔·페트병·종이팩처럼 여러 형태가 있어. 실제 모양이 복잡하면 <strong>가장 닮은 도형</strong>으로 단순화해 봐.</div>
+<div class="object-grid"><article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="둥근 음료수 캔 그림"><path d="M23 26v61c0 16 54 16 54 0V26" fill="#ccece7" stroke="#278b88" stroke-width="2.3"/><ellipse cx="50" cy="26" rx="27" ry="9" fill="#e8faf7" stroke="#278b88" stroke-width="2.3"/><path d="M23 88c7 13 47 13 54 0" fill="none" stroke="#278b88" stroke-width="2.3"/><rect x="25" y="51" width="50" height="22" fill="#e3afa7"/><text x="50" y="65" font-size="10" font-weight="bold" fill="#914f49" text-anchor="middle">DRINK</text></svg></div><h4>음료수 캔</h4><p>윗면과 옆면을 관찰해 보기</p><label for="obs-can">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-can" data-title="음료수 캔"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article>
+<article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="생수 페트병 그림"><rect x="39" y="11" width="22" height="14" rx="2" fill="#568aa4"/><path d="M39 25v7Q26 40 26 52v43q2 10 24 10t24-10V52Q74 40 61 32v-7" fill="#d9f1fa" stroke="#458ca5" stroke-width="2.2"/><rect x="26" y="58" width="48" height="27" rx="2" fill="#89bde3" opacity=".75"/><text x="50" y="75" font-size="9" font-weight="bold" fill="#205979" text-anchor="middle">WATER</text></svg></div><h4>생수 페트병</h4><p>몸통과 목의 모양을 함께 보기</p><label for="obs-pet">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-pet" data-title="생수 페트병"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article>
+<article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="각진 종이 우유팩 그림"><path d="M28 32h45v68H28z" fill="#dfe9f6" stroke="#537997" stroke-width="2.2"/><path d="M28 32l15-20h17l13 20z" fill="#fff0d5" stroke="#537997" stroke-width="2.2"/><path d="M43 12v20M60 12v20" stroke="#537997" stroke-width="1.5"/><rect x="31" y="53" width="39" height="27" fill="#a6cbe3"/><text x="50" y="70" font-size="10" font-weight="bold" fill="#315a83" text-anchor="middle">MILK</text></svg></div><h4>우유·주스팩</h4><p>몸통과 접힌 윗부분 살펴보기</p><label for="obs-carton">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-carton" data-title="우유·주스팩"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article>
+<article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="샴푸 용기 그림"><rect x="34" y="20" width="32" height="13" rx="3" fill="#5e8f8c"/><rect x="43" y="14" width="16" height="9" fill="#5e8f8c"/><path d="M51 14V8h22" fill="none" stroke="#5e8f8c" stroke-width="5" stroke-linecap="round"/><rect x="25" y="34" width="50" height="70" rx="10" fill="#eadcf3" stroke="#a178b2" stroke-width="2.5"/><rect x="29" y="61" width="42" height="29" rx="3" fill="#cfb4e0"/><text x="50" y="78" font-size="9" fill="#73518b" font-weight="bold" text-anchor="middle">SHAMPOO</text></svg></div><h4>샴푸 펌프 용기</h4><p>몸통과 펌프의 형태</p><label for="obs-shampoo">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-shampoo" data-title="샴푸 펌프 용기"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article>
+<article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="세제 용기 그림"><path d="M24 30h52l5 13v53q0 8-9 8H25q-8 0-8-8V43z" fill="#f5e5c8" stroke="#bf945d" stroke-width="2.2"/><rect x="34" y="17" width="30" height="15" rx="4" fill="#b7874d"/><rect x="29" y="51" width="43" height="34" rx="3" fill="#ffe3a2"/><text x="50" y="72" font-size="9" fill="#8c6935" font-weight="bold" text-anchor="middle">CLEAN</text></svg></div><h4>세제 용기</h4><p>몸통과 손잡이 부분 살펴보기</p><label for="obs-detergent">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-detergent" data-title="세제 용기"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article>
+<article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="길고 둥근 과자통 그림"><path d="M29 20h42v79c0 12-42 12-42 0z" fill="#fbe7be" stroke="#be9157" stroke-width="2.2"/><ellipse cx="50" cy="20" rx="21" ry="7" fill="#d7c1a0" stroke="#be9157" stroke-width="2.2"/><rect x="29" y="47" width="42" height="28" fill="#f6bd73"/><text x="50" y="65" font-size="9" fill="#8c552d" font-weight="bold" text-anchor="middle">SNACK</text></svg></div><h4>과자 원통 용기</h4><p>몸통과 뚜껑의 모양 살펴보기</p><label for="obs-tube">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-tube" data-title="과자 원통 용기"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article></div>
+<div class="obs-summary" aria-live="polite"><div><strong id="pickedCount">0 / 6</strong><small>분류 완료</small></div><div><strong id="roundCount">0</strong><small>원기둥과 닮음</small></div><div><strong id="boxCount">0</strong><small>직육면체와 닮음</small></div><div><strong id="otherCount">0</strong><small>결합·기타</small></div></div>
+<div class="mini-question"><strong>비교 질문</strong> — 음료수 캔은 둥근데 우유·주스팩은 왜 각진 경우가 있을까? 샴푸나 세제 용기는 왜 모양이 다양할까?</div>
+<div class="inpbox"><label for="guess">내 예상: 어떤 조건이 용기의 모양을 결정할까?</label><textarea id="guess" class="smalltextarea" placeholder="먼저 내 생각을 써 보세요. 예: 잡기 쉬운지, 진열할 때 자리를 적게 차지하는지…"></textarea></div>
+<div id="observeExtra"><h3>우리 주변에서 하나 더 찾아보기</h3><div class="controls"><div class="ctl"><label for="extraName">내가 찾은 용기</label><input id="extraName" type="text" placeholder="예: 로션병, 치약, 분무기"/></div><div class="ctl"><label for="extraType">가장 닮은 입체도형</label><select id="extraType"><option value="">모양 선택</option><option>원기둥과 닮음</option><option>직육면체와 닮음</option><option>여러 도형 결합</option><option>단순화 어려움</option></select></div></div></div>
+<div class="highlight"><strong>서로 생각 나누기</strong> — 모둠 친구와 분류 결과가 달랐던 용기 하나를 골라, <strong>왜 그렇게 보았는지</strong> 설명해 보자.</div>
+<div class="inpbox"><label for="peerGuess">친구의 생각을 듣고 새롭게 알게 된 점</label><textarea id="peerGuess" class="smalltextarea" placeholder="친구와 다르게 생각한 용기와 그 이유를 짧게 기록하세요."></textarea></div>
+</div>
+ <div class="card"><h3>AI에게 묻기 전에</h3><p>우리가 관찰하고 분류한 내용을 바탕으로 궁금한 점을 질문으로 만들어 보자. AI 답변은 근거를 확인해야 해.</p><div class="inpbox"><label for="firstq">내 질문</label><input id="firstq" type="text" placeholder="예: 캔은 둥글고 일부 샴푸·세제 용기는 각진 이유는 무엇일까?"/></div><div class="row"><button class="btn secondary" type="button" onclick="copyText(document.getElementById('firstq').value)">질문 복사</button><span class="muted">뤼튼·다른 AI 채팅창에 붙여넣어 사용</span></div><div class="inpbox"><label for="ai1">AI 답변에서 검토할 주장 1개</label><textarea id="ai1" class="smalltextarea" placeholder="AI가 설명한 내용 중 실제로 확인해 볼 것을 기록하세요."></textarea></div></div>
+</section>
+<section id="math" class="panel">
+ <div class="card"><h2><span class="num">2</span>두 용기의 수학적 효율을 비교하자</h2><p>아래 치수를 바꾸면 부피와 겉넓이가 자동 계산돼. <strong>두 그림은 같은 축척</strong>으로 그려져 입력값에 따른 크기와 비율도 비교할 수 있어.</p><div class="note">※ 계산에서는 뚜껑·바닥을 포함한 완전히 닫힌 <strong>원기둥 / 직육면체</strong>로 단순화해. 종이 접힘, 접착부, 병목, 두께, 제조 손실은 제외한 수학적 모형이야.</div></div>
+ <div class="same-scale">📐 A와 B의 그림은 같은 축척으로 표시되며, 실제 입체도형을 단순화한 모형입니다.</div><div class="grid">
+ <div class="card"><h3>기존 용기 <span class="pill">A</span></h3><div class="ctl"><label for="typeA">모양 선택</label><select id="typeA"><option value="box">직육면체</option><option value="cyl">원기둥</option></select></div><div class="controls" id="controlsA"></div><div class="drawing" id="visualA"></div><div class="formula" id="formulaA"></div><div class="metrics"><div class="metric"><span>부피</span><strong id="volumeA">–</strong><small> cm³</small></div><div class="metric"><span>겉넓이</span><strong id="areaA">–</strong><small> cm²</small></div></div></div>
+ <div class="card"><h3>새 용기 <span class="pill">B</span></h3><div class="ctl"><label for="typeB">모양 선택</label><select id="typeB"><option value="cyl">원기둥</option><option value="box">직육면체</option></select></div><div class="controls" id="controlsB"></div><div class="drawing" id="visualB"></div><div class="formula" id="formulaB"></div><div class="metrics"><div class="metric"><span>부피</span><strong id="volumeB">–</strong><small> cm³</small></div><div class="metric"><span>겉넓이</span><strong id="areaB">–</strong><small> cm²</small></div></div></div>
+ </div>
+ <div class="card"><div class="row noprint"><button class="btn accent" onclick="sameVolume()">새 용기의 부피를 A와 같게 맞추기</button><button class="btn secondary" onclick="resetSample()">예시 값으로 초기화</button></div><h3 style="margin-top:15px">수학적 비교 결과</h3><div class="compare"><div class="cmp"><small>A 대비 B의 부피 차이</small><strong id="diffV">–</strong><small>(변화율)</small></div><div class="cmp"><small>A 대비 B의 겉넓이 차이</small><strong id="diffS">–</strong><small>(변화율)</small></div><div class="cmp"><small>판단</small><div id="verdict" style="padding-top:10px;line-height:1.55;font-size:14px">–</div></div></div><div class="highlight">부피가 비슷해야 겉넓이를 공정하게 비교할 수 있어. <strong>겉넓이가 작다고 항상 사용하기 좋은 용기는 아니다.</strong></div></div>
+</section>
+<section id="ai" class="panel">
+ <div class="card"><h2><span class="num">3</span>AI는 제안하고, 우리는 검증한다</h2><p>먼저 우리 모둠이 원하는 개선 기준을 고르고 AI의 아이디어를 받자. 실제 AI는 별도의 서비스에서 사용해야 해.</p>
+ <div class="choice"><div class="option"><h4>① 부피</h4><p>담는 양을 충분히 유지할까?</p></div><div class="option"><h4>② 겉넓이</h4><p>재료가 덜 필요할까?</p></div><div class="option"><h4>③ 사용성</h4><p>잡기·쌓기·진열·운반이 편리할까?</p></div></div><h3 style="margin-top:18px">AI 질문 초안</h3><pre id="suggestedPrompt"></pre><div class="row"><button class="btn accent" onclick="copyText(document.getElementById('suggestedPrompt').innerText)">AI 질문 복사</button><span class="muted">뤼튼 등 AI에 직접 붙여넣기 (사이트 자체에는 AI 연결 없음)</span></div>
+ <div class="inpbox"><label for="aianswer">AI가 제안한 아이디어 중 하나</label><textarea id="aianswer" placeholder="예: 원기둥으로 바꾸거나 높이를 줄여 보라는 제안 ..."></textarea></div>
+ <div class="inpbox"><label for="aiinspect">우리 모둠의 판단: AI 제안을 그대로 채택할까? 이유는?</label><textarea id="aiinspect" placeholder="겉넓이와 부피를 직접 계산하여 확인한 근거를 쓰세요."></textarea></div><div class="status">💡 AI의 제안을 수학으로 확인하고 필요한 부분만 선택하거나 수정하는 것이 목표야.</div></div>
+ <div class="card"><h3>용기 설계 선택</h3><div class="inpbox"><label for="selectedDesign">우리가 최종 결정한 형태·치수</label><input type="text" id="selectedDesign" placeholder="예: 원기둥, 반지름 5 cm, 높이 12.7 cm"/></div><div class="inpbox"><label for="designWhy">이 설계를 선택한 이유 (수학적 근거 포함)</label><textarea id="designWhy" class="smalltextarea"></textarea></div></div>
+</section>
+<section id="share" class="panel">
+ <div class="card"><h2><span class="num">4</span>우리의 선택을 설명하자</h2><div class="highlight">발표할 때는 ‘어떤 용기를 어떻게 바꾸었는지 → 부피와 겉넓이가 어떻게 달라졌는지 → 왜 이 선택이 타당한지’ 순서로 말해 보자.</div><div class="two"><div class="inpbox"><label for="classLabel">학급(선택)</label><input id="classLabel" type="text" placeholder="예: 1학년 3반" autocomplete="off"/></div><div class="inpbox"><label for="teamName">모둠 이름(선택)</label><input id="teamName" type="text" placeholder="예: 3모둠" autocomplete="off"/></div></div><div class="inpbox"><label for="peer">친구 모둠 발표에서 배운 점 또는 질문</label><textarea id="peer" class="smalltextarea" placeholder="다른 모둠의 디자인은 무엇을 더 고려했나요?"></textarea></div><div class="inpbox"><label for="reflection">처음 생각과 달라진 점 · AI를 그대로 믿지 않은 이유</label><textarea id="reflection" class="smalltextarea"></textarea></div><div class="row noprint"><button class="btn secondary" type="button" onclick="showReport()">화면에서 결과 확인</button><button class="btn accent" type="button" onclick="exportPdf()">전체 기록 PDF로 저장</button></div><div class="export-tip">📄 <strong>학생 제출 방법</strong> : <b>전체 기록 PDF로 저장</b> → 인쇄 화면에서 <b>PDF로 저장</b> 선택 → 저장된 PDF를 패들렛에 올리기.<br>1~4차시의 작성 내용이 모두 포함돼요. <strong>자동으로 선생님에게 전송되지는 않아요.</strong></div></div>
+ <div class="card"><h3>수학적 판단 보고서</h3><div class="status" id="reportBox">위의 활동에서 숫자를 입력하고 '우리 모둠 결과 정리' 버튼을 누르면 이곳에 요약이 나타나.</div><div class="note" style="margin-top:12px">실명 대신 학급·모둠만 적어도 돼요. 저장된 내용은 사용 중인 브라우저에만 남고 서버로 전송되지 않아요. 다른 기기에서는 자동으로 이어지지 않으니 PDF로 꼭 제출하세요.</div><div class="row noprint" style="margin-top:10px"><span id="saveStatus" role="status">저장 상태 확인 중…</span><button class="btn secondary" type="button" onclick="clearDraft()">이 기기 작성 기록 초기화</button></div></div>
+</section>
+<div class="footer">중학교 수학 1 · 겉넓이·부피 활용 탐구 | 제공된 AI 융합 수업 사례의 주제·핵심 활동을 참고하여 별도로 제작한 수업용 도구 · 이 사이트는 외부 AI에 자동 연결되지 않음</div>
+</main>
+<article id="pdfReport" aria-label="제출용 용기 디자인 탐구 보고서"></article>
+<script>
+const S={A:{type:'box',w:10,d:10,h:10,r:5},B:{type:'cyl',w:10,d:10,h:1000/(Math.PI*25),r:5}};
+const f=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const fields={box:[['w','가로(cm)'],['d','세로(cm)'],['h','높이(cm)']],cyl:[['r','반지름(cm)'],['h','높이(cm)']]};
+function calc(v){return v.type==='box'?{vol:v.w*v.d*v.h,area:2*(v.w*v.d+v.w*v.h+v.d*v.h)}:{vol:Math.PI*v.r*v.r*v.h,area:2*Math.PI*v.r*(v.r+v.h)}}
+function projectedSize(v){
+ if(v.type==='box')return {w:v.w+0.55*v.d,h:v.h+0.32*v.d};
+ return {w:2*v.r,h:v.h+0.54*v.r};
+}
+function sharedScale(){const a=projectedSize(S.A), b=projectedSize(S.B);return Math.min(292/Math.max(a.w,b.w),178/Math.max(a.h,b.h));}
+function draw(v,id,scale){
+ const ink='#087e83', top='#e5f7f5', front='#b7e4dd', side='#68b9b2';
+ const svgOpen=`<svg viewBox="0 0 340 245" width="100%" height="245" role="img" aria-label="입력한 치수에 비례하는 ${v.type==='box'?'직육면체':'원기둥'} 그림. 용기 A와 B는 같은 축척입니다.">`;
+ if(v.type==='box'){
+  const W=v.w*scale, H=v.h*scale, dx=v.d*.55*scale,dy=v.d*.32*scale;
+  const x=(340-W-dx)/2, y=208-H;
+  const pt=(a,b)=>`${a.toFixed(2)},${b.toFixed(2)}`;
+  const topPoly=[pt(x,y),pt(x+dx,y-dy),pt(x+W+dx,y-dy),pt(x+W,y)].join(' ');
+  const sidePoly=[pt(x+W,y),pt(x+W+dx,y-dy),pt(x+W+dx,208-dy),pt(x+W,208)].join(' ');
+  const caption=`가로 ${f(v.w)} · 세로 ${f(v.d)} · 높이 ${f(v.h)} cm`;
+  return svgOpen+`<defs><linearGradient id="boxfront-${id}" x1="0" x2="1"><stop stop-color="#cff2ec"/><stop offset="1" stop-color="${front}"/></linearGradient></defs>`+
+  `<polygon points="${topPoly}" fill="${top}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`+
+  `<polygon points="${sidePoly}" fill="${side}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`+
+  `<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="url(#boxfront-${id})" stroke="${ink}" stroke-width="2"/>`+
+  `<text x="170" y="234" text-anchor="middle" fill="#365c6a" font-size="12.5" font-weight="600">${caption}</text></svg>`;
+ }
+ const rx=v.r*scale, ry=Math.max(1,rx*.27), cx=170, base=208-ry, topY=base-v.h*scale;
+ const caption=`지름 ${f(2*v.r)} · 높이 ${f(v.h)} cm`;
+ return svgOpen+`<defs><linearGradient id="cylfront-${id}" x1="0" x2="1"><stop stop-color="#d1f3ed"/><stop offset=".55" stop-color="#a7ded5"/><stop offset="1" stop-color="#70beb8"/></linearGradient></defs>`+
+ `<path d="M ${cx-rx} ${topY} L ${cx-rx} ${base} A ${rx} ${ry} 0 0 0 ${cx+rx} ${base} L ${cx+rx} ${topY} Z" fill="url(#cylfront-${id})" stroke="${ink}" stroke-width="2"/>`+
+ `<path d="M ${cx-rx} ${base} A ${rx} ${ry} 0 0 1 ${cx+rx} ${base}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".48"/>`+
+ `<ellipse cx="${cx}" cy="${topY}" rx="${rx}" ry="${ry}" fill="#dff7f2" stroke="${ink}" stroke-width="2"/>`+
+ `<text x="170" y="234" text-anchor="middle" fill="#365c6a" font-size="12.5" font-weight="600">${caption}</text></svg>`;
+}
+function updateObservation(){
+ let total=0, round=0,box=0,other=0;
+ document.querySelectorAll('.shape-pick').forEach(node=>{if(node.value){total++;if(node.value==='원기둥과 닮음')round++;else if(node.value==='직육면체와 닮음')box++;else other++;}});
+ document.getElementById('pickedCount').textContent=total+' / 6';
+ document.getElementById('roundCount').textContent=round;
+ document.getElementById('boxCount').textContent=box;
+ document.getElementById('otherCount').textContent=other;
+}
+function makeControls(id){let v=S[id];document.getElementById('type'+id).value=v.type;document.getElementById('controls'+id).innerHTML=fields[v.type].map(([k,label])=>`<div class="ctl"><label for="${id}${k}">${label}</label><input id="${id}${k}" type="number" min="0.1" max="999" step="0.1" value="${v[k].toFixed(2)}" aria-label="${label}"></div>`).join('');fields[v.type].forEach(([k])=>document.getElementById(id+k).addEventListener('input',(e)=>{const z=parseFloat(e.target.value);if(z>0){v[k]=z;render()}else{document.getElementById('verdict').innerText='모든 길이는 0보다 커야 해.'}}))}
+function changeType(id){S[id].type=document.getElementById('type'+id).value;makeControls(id);render();saveDraft()}
+function render(){const scale=sharedScale();for(const id of ['A','B']){let v=S[id],r=calc(v);document.getElementById('visual'+id).innerHTML=draw(v,id,scale);document.getElementById('volume'+id).innerText=f(r.vol);document.getElementById('area'+id).innerText=f(r.area);document.getElementById('formula'+id).innerText=v.type==='box'?'V = 가로×세로×높이 / S = 2(가로×세로 + 가로×높이 + 세로×높이)':'V = πr²h / S = 2πr² + 2πrh'} let A=calc(S.A),B=calc(S.B),vd=100*(B.vol/A.vol-1),sd=100*(B.area/A.area-1);document.getElementById('diffV').innerText=(vd>=0?'+':'')+f(vd)+'%';document.getElementById('diffS').innerText=(sd>=0?'+':'')+f(sd)+'%';document.getElementById('verdict').innerText=Math.abs(vd)>5?'부피 차이가 5%보다 커요. 비슷하게 맞춘 뒤 비교해 봐.':sd<0?'부피가 비슷하고 B의 겉넓이가 더 작아요. 사용 편의성도 확인해 봐.':sd>0?'부피가 비슷하지만 B의 겉넓이가 더 커요.':'부피·겉넓이가 거의 비슷해요.';document.getElementById('suggestedPrompt').innerText=`중학교 1학년 수학 탐구를 하고 있어요. 기존 용기 A는 ${S.A.type==='box'?'직육면체':'원기둥'}이고 부피는 약 ${f(A.vol)} cm³, 겉넓이는 약 ${f(A.area)} cm²입니다. 담는 양을 비슷하게 유지하면서 재료의 양과 보관·운반·사용 편의성을 고려한 다른 용기 아이디어 3개를 제안해 주세요. 단, 정답이나 결론을 대신 정하지 말고 장단점과 학생이 직접 검증할 질문을 알려 주세요.`}
+function sameVolume(){let v=S.B, A=calc(S.A).vol; if(v.type==='cyl'){v.h=A/(Math.PI*v.r*v.r)}else{v.h=A/(v.w*v.d)}makeControls('B');render();saveDraft()}
+function resetSample(){Object.assign(S.A,{type:'box',w:10,d:10,h:10,r:5});Object.assign(S.B,{type:'cyl',w:10,d:10,h:1000/(Math.PI*25),r:5});makeControls('A');makeControls('B');render();saveDraft()}
+async function copyText(t){if(!t.trim()){alert('먼저 내용을 입력해 주세요.');return}try{await navigator.clipboard.writeText(t);alert('복사했어요. AI 채팅창에 붙여 넣어 보세요.')}catch(e){let x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove();alert('복사했어요.')}}
+function showReport(){
+ const A=calc(S.A),B=calc(S.B),t=(key)=>getVal(key)||'미작성';
+ const fmt=v=>v.type==='box'?`직육면체(${f(v.w)} × ${f(v.d)} × ${f(v.h)} cm)`:`원기둥(반지름 ${f(v.r)} cm, 높이 ${f(v.h)} cm)`;
+ document.getElementById('reportBox').innerHTML=`<strong>${escapeHtml(t('classLabel'))} ${escapeHtml(t('teamName'))} · 용기 디자인 판단 보고서</strong><p>기존 A: ${fmt(S.A)} / 부피 ${f(A.vol)} cm³ / 겉넓이 ${f(A.area)} cm²</p><p>새 용기 B: ${fmt(S.B)} / 부피 ${f(B.vol)} cm³ / 겉넓이 ${f(B.area)} cm²</p><p><b>처음 예상</b> : ${escapeHtml(t('guess'))}</p><p><b>친구와 새롭게 알게 된 점</b> : ${escapeHtml(t('peerGuess'))}</p><p><b>1차시 AI 질문</b> : ${escapeHtml(t('firstq'))}</p><p><b>검토할 AI 주장</b> : ${escapeHtml(t('ai1'))}</p><p><b>3차시 AI의 제안</b> : ${escapeHtml(t('aianswer'))}</p><p><b>학생의 검토</b> : ${escapeHtml(t('aiinspect'))}</p><p><b>선택한 설계와 이유</b> : ${escapeHtml(t('selectedDesign'))} / ${escapeHtml(t('designWhy'))}</p><p><b>친구 발표에서 배운 점</b> : ${escapeHtml(t('peer'))}</p><p><b>성찰</b> : ${escapeHtml(t('reflection'))}</p>`;
+ document.getElementById('reportBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+const DRAFT_KEY='digit-container-design-student-draft-2026-v1';
+function getVal(id){const n=document.getElementById(id);return n&&typeof n.value==='string'?n.value.trim():''}
+function saveDraft(){
+ const inputs={};document.querySelectorAll('main input[id],main select[id],main textarea[id]').forEach(n=>{if(n.id!=='typeA'&&n.id!=='typeB'&&!/^([AB])([wdhr])$/.test(n.id))inputs[n.id]=n.value});
+ try{localStorage.setItem(DRAFT_KEY,JSON.stringify({S,inputs,timestamp:new Date().toISOString()}));const el=document.getElementById('saveStatus');if(el)el.textContent='✓ 이 기기에서 자동 임시저장됨 (서버 제출 아님)';}
+ catch(e){const el=document.getElementById('saveStatus');if(el)el.textContent='⚠ 자동저장이 제한됨. PDF로 바로 저장해 주세요.'}
+}
+function restoreDraft(){
+ try{const raw=localStorage.getItem(DRAFT_KEY);if(!raw)return;const obj=JSON.parse(raw);
+ for(const id of ['A','B'])if(obj.S?.[id]&&['box','cyl'].includes(obj.S[id].type)){const v=obj.S[id];for(const k of ['w','d','h','r'])if(Number.isFinite(v[k])&&v[k]>0&&v[k]<10000)S[id][k]=v[k];S[id].type=v.type}
+ for(const id of ['A','B'])makeControls(id);
+ Object.entries(obj.inputs??{}).forEach(([id,val])=>{let n=document.getElementById(id);if(n&&typeof val==='string')n.value=val});
+ updateObservation();render();
+ const el=document.getElementById('saveStatus');if(el)el.textContent='✓ 이전 작성 내용 불러옴 · 이 기기에만 저장';
+ }catch(e){console.warn('이전 작성 내용 복구 실패',e)}
+}
+function clearDraft(){if(!confirm('이 기기에서 작성한 모든 수업 기록을 초기화할까요? 다른 모둠이 사용할 때만 선택하세요.'))return;try{localStorage.removeItem(DRAFT_KEY)}catch(e){}location.reload()}
+const line=(label,raw)=>`<div class="pdf-line"><strong>${escapeHtml(label)}</strong> ${escapeHtml((raw||'').trim()||'미작성')}</div>`;
+function pdfGroup(title,inner){return `<section class="pdf-group"><h3>${escapeHtml(title)}</h3>${inner}</section>`}
+function buildPrintReport(){
+ const A=calc(S.A),B=calc(S.B),name=v=>v.type==='box'?`직육면체 · 가로 ${f(v.w)}cm, 세로 ${f(v.d)}cm, 높이 ${f(v.h)}cm`:`원기둥 · 반지름 ${f(v.r)}cm, 높이 ${f(v.h)}cm`;
+ const selected=[...document.querySelectorAll('.shape-pick')].map(n=>line(n.dataset.title||n.id,n.value||'미선택')).join('');
+ const volPct=100*(B.vol/A.vol-1),areaPct=100*(B.area/A.area-1);
+ const summary=`<table class="pdf-metrics"><thead><tr><th>비교</th><th>기존 용기 A</th><th>새 용기 B</th></tr></thead><tbody><tr><th>모양과 치수</th><td>${escapeHtml(name(S.A))}</td><td>${escapeHtml(name(S.B))}</td></tr><tr><th>부피</th><td>${f(A.vol)} cm³</td><td>${f(B.vol)} cm³</td></tr><tr><th>겉넓이</th><td>${f(A.area)} cm²</td><td>${f(B.area)} cm²</td></tr></tbody></table>`;
+ document.getElementById('pdfReport').innerHTML=`
+ <h1 class="pdf-title">용기 디자인 수학 탐구 보고서</h1>
+ <div class="pdf-subtitle">D.I.G.I.T · 4차시 활동 기록 | ${escapeHtml(getVal('classLabel')||'학급 미기재')} · ${escapeHtml(getVal('teamName')||'모둠 미기재')} | 출력일 ${new Date().toLocaleDateString('ko-KR')}</div>
+ ${pdfGroup('1차시 · 생활 속 용기 관찰과 질문',selected+line('직접 찾은 용기:',getVal('extraName'))+line('닮은 모양:',getVal('extraType'))+line('처음 예상:',getVal('guess'))+line('친구 의견에서 알게 된 점:',getVal('peerGuess'))+line('내가 AI에 던진 질문:',getVal('firstq'))+line('AI 답변에서 검토할 주장:',getVal('ai1')))}
+ ${pdfGroup('2차시 · 겉넓이와 부피를 이용한 검증',summary+line('A 대비 B의 부피 변화:',(volPct>=0?'+':'')+f(volPct)+'%')+line('A 대비 B의 겉넓이 변화:',(areaPct>=0?'+':'')+f(areaPct)+'%')+line('도구가 안내한 비교 판단:',document.getElementById('verdict').innerText))}
+ ${pdfGroup('3차시 · AI 제안 검토와 우리 모둠의 설계',line('AI가 제안한 아이디어:',getVal('aianswer'))+line('AI 제안에 대한 우리의 판단과 근거:',getVal('aiinspect'))+line('최종 선택한 용기:',getVal('selectedDesign'))+line('이 설계를 선택한 수학적 이유:',getVal('designWhy')))}
+ ${pdfGroup('4차시 · 공유와 성찰',line('친구 모둠 발표에서 알게 된 점:',getVal('peer'))+line('처음 생각에서 달라진 점과 AI 판단:',getVal('reflection')))}
+ <p class="pdf-footer">학생이 작성한 내용과 입력 치수를 토대로 생성한 기록입니다. 이 사이트는 작성 내용을 교사에게 자동 제출하거나 외부 서버로 전송하지 않습니다.</p>`;
+}
+function exportPdf(){saveDraft();buildPrintReport();window.print()}
+window.addEventListener('beforeprint',buildPrintReport);
+
+function escapeHtml(x){return x.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'});}));for(const id of ['A','B']){document.getElementById('type'+id).addEventListener('change',()=>changeType(id));makeControls(id)}document.querySelectorAll('.shape-pick').forEach(n=>n.addEventListener('change',updateObservation));updateObservation();render();restoreDraft();document.addEventListener('input',saveDraft);document.addEventListener('change',saveDraft);
+</script></body></html>
