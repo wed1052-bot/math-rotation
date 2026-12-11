@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>D.I.G.I.T | 용기 디자인 수학 실험실</title>
+<style>
+:root{--navy:#19395b;--teal:#148a85;--orange:#df8034;--bg:#f4f7fa;--muted:#67778a;--line:#d9e3eb}
+*{box-sizing:border-box}body{margin:0;font-family:'Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif;background:var(--bg);color:#202e3b}header{background:linear-gradient(115deg,#123b63,#117b81);color:white;padding:32px 22px}header .in{max-width:1080px;margin:auto}header h1{font-size:clamp(25px,4.2vw,37px);margin:6px 0 8px}header p{opacity:.91;margin:0;line-height:1.7}.tag{border:1px solid #ffffff75;background:#ffffff20;display:inline-block;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:bold}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 42px}nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}nav button{background:white;border:1px solid #cad8e2;color:#294861;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:700;font-size:14px}nav button.active{background:var(--navy);color:white;border-color:var(--navy)}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 3px 15px #173b5e0a;margin-bottom:16px}.card h2{margin:0 0 9px;font-size:20px}.card h3{margin:0 0 9px;font-size:16px}.card p{line-height:1.65}.muted{color:var(--muted);font-size:13px}.highlight{padding:12px 15px;border-left:4px solid var(--teal);background:#ecf7f6;border-radius:0 9px 9px 0;line-height:1.6;margin:12px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}.ctl label{display:block;font-size:12px;font-weight:bold;color:#52697e;margin-bottom:5px}.ctl input,.ctl select,select,textarea,input[type=text]{width:100%;padding:10px;border:1px solid #cbd9e2;border-radius:8px;font:inherit;background:white}.ctl input{font-size:16px}.btn{border:0;border-radius:9px;padding:11px 14px;background:var(--navy);color:white;font-weight:bold;cursor:pointer}.btn.accent{background:var(--teal)}.btn.secondary{background:#e5edf4;color:#244563}.btn:active{transform:translateY(1px)}.drawing{position:relative;border:1px dashed #c6d5de;background:linear-gradient(#fdfefe,#f8fbfe);border-radius:14px;height:259px;display:flex;align-items:center;justify-content:center}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 4px}.metric{background:#f2f6fa;padding:11px;border-radius:9px;text-align:center}.metric strong{font-size:19px;color:#135f84}.metric span{display:block;font-size:11px;color:#6e7d8b;margin-bottom:4px}.pill{background:#ecf6f6;color:#077b78;border-radius:99px;padding:4px 9px;font-size:12px;font-weight:bold}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formula{font-size:13px;color:#637583;margin:5px 0}.note{font-size:12px;color:#96622c;background:#fff6e8;padding:10px;border-radius:9px;line-height:1.65}.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cmp{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}.cmp strong{display:block;font-size:23px;color:var(--navy);margin:7px 0}.cmp small{font-size:12px;color:#667c8e}.simple-list{padding-left:20px;line-height:1.9}.choice{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice .option{border:1px solid #d8e2e9;background:white;border-radius:12px;padding:13px}.choice h4{margin:3px 0}.choice p{font-size:12px;color:#546779;margin:5px 0}.inpbox{margin:12px 0}.inpbox label{display:block;margin-bottom:5px;font-weight:bold;font-size:14px}textarea{resize:vertical;min-height:94px;line-height:1.65}.smalltextarea{min-height:66px}.refline{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.status{padding:10px 12px;border-radius:9px;background:#f1f7f9;border:1px solid #d7e9ed;line-height:1.6}.footer{margin-top:24px;color:#718295;font-size:12px;line-height:1.8}.num{display:inline-flex;background:#e1f0f1;color:#0b746e;border-radius:7px;width:28px;height:28px;align-items:center;justify-content:center;font-weight:bold;margin-right:7px}pre{white-space:pre-wrap;line-height:1.6;background:#f6f9fb;padding:14px;border-radius:10px;border:1px solid #e3ebef;font-family:inherit;font-size:13px}.scenario{background:#f8fbfe;border:1px solid #dbe6ef;border-radius:10px;padding:13px;margin:8px 0}.separator{border:0;border-top:1px solid var(--line);margin:15px 0}
+
+/* 1차시 - 관찰과 분류 */
+.obs-guide{border-radius:10px;border:1px solid #cde2e0;background:#f2faf9;padding:11px 13px;margin:12px 0;font-size:13px;line-height:1.65}
+.object-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.object-card{border:1px solid #d5e4ec;border-radius:13px;background:linear-gradient(160deg,#ffffff,#f7fbfc);padding:13px;text-align:center;min-width:0}
+.object-visual{height:95px;display:flex;align-items:center;justify-content:center;margin:2px 0 7px}
+.object-visual svg{width:87px;height:94px;overflow:visible}
+.object-card h4{font-size:15px;margin:0 0 5px}
+.object-card p{font-size:12px;color:var(--muted);margin:2px 0 9px}
+.object-card label{display:block;font-size:12px;color:#284c62;text-align:left;font-weight:700;margin-bottom:5px}
+.object-card select{font-size:13px;padding:8px;max-width:100%}
+.obs-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.obs-summary>div{background:#f3f7fa;border:1px solid #e1eaf0;border-radius:9px;padding:10px;text-align:center}
+.obs-summary strong{display:block;color:#166e79;font-size:20px}
+.obs-summary small{font-size:11px;color:#5b6e7f}
+.mini-question{background:#fff9ef;border-left:4px solid #e6a24a;padding:12px 15px;border-radius:0 8px 8px 0;line-height:1.6;margin:12px 0;font-size:14px}
+#observeExtra{margin-top:8px}
+#observeExtra .controls{grid-template-columns:1fr 1fr}
+.same-scale{font-size:12px;color:#3e6476;text-align:center;margin-top:0;font-weight:700}
+@media(max-width:740px){.object-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.object-card{padding:10px}.object-visual{height:75px}.object-visual svg{width:73px;height:74px}.obs-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.drawing{height:245px}}
+@media(max-width:740px){.grid,.choice,.compare{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:14px 10px} .card{padding:15px} nav button{padding:10px 11px} .metrics{gap:5px}.metric strong{font-size:17px}header{padding:22px 16px}}
+
+#pdfReport{display:none}
+.export-tip{margin-top:12px;padding:12px 14px;border:1px solid #bbd9d2;background:#f1fbf8;border-radius:9px;font-size:13px;line-height:1.8}
+#saveStatus{font-size:12px;color:#43666f;padding:4px 8px}
+.pdf-title{font-size:22px;color:#153d60;border-bottom:3px solid #147f80;padding-bottom:10px;margin:0 0 6px}
+.pdf-subtitle{font-size:12px;color:#587080;margin:0 0 18px}
+.pdf-group{border:1px solid #cddbe4;border-radius:9px;padding:10px 12px;margin:0 0 9px;break-inside:avoid;page-break-inside:avoid}
+.pdf-group h3{color:#0e666e;font-size:14px;margin:0 0 6px;border-bottom:1px solid #dce8ed;padding-bottom:5px}
+.pdf-line{margin:4px 0;font-size:11.5px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere}
+.pdf-line strong{font-weight:700;color:#213f51}
+.pdf-metrics{border-collapse:collapse;width:100%;margin:6px 0;font-size:11px}
+.pdf-metrics th,.pdf-metrics td{border:1px solid #cbd9e0;padding:5px 6px;text-align:left}
+.pdf-metrics th{background:#eef6f6}
+.pdf-footer{font-size:10px;color:#647988;border-top:1px solid #d0dbe3;padding-top:7px;margin-top:15px}
+@page{size:A4;margin:14mm 13mm}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:white!important}
+ body>header,main{display:none!important}
+ #pdfReport{display:block!important;position:static;width:100%;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#1b3143}
+ .pdf-group{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+ .pdf-metrics th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+
+/* 1~4차시 기록 이어하기 */
+#saveToast{position:fixed;z-index:9999;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#163c50;color:white;border-radius:12px;padding:14px 18px;box-shadow:0 9px 32px #051d3080;font-size:14px;line-height:1.5;max-width:min(92vw,460px);width:max-content;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;text-align:center}
+#saveToast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+#saveToast.error{background:#a53d22}
+#saveIndicator{display:inline-block;margin-left:9px;min-height:16px;font-size:12px;color:#125f59;font-weight:700}
+
+#resumePanel{padding:15px 18px;margin:12px 0 15px;background:#f0f9f7;border:1px solid #a6d7d0;border-left:5px solid #168984;border-radius:12px}
+#resumePanel h2{margin:0 0 5px;color:#154967;font-size:18px}
+#resumePanel p{margin:4px 0;color:#365769;font-size:13px;line-height:1.6}
+#resumePanel .resume-state{margin:9px 0 8px;font-size:13px;font-weight:700;color:#0d6560}
+#resumePanel .resume-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+#resumePanel .resume-actions button{border:1px solid #aec9d5;background:white;color:#224458;padding:9px 12px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
+#resumePanel .resume-actions button.primary{background:#167d7c;border-color:#167d7c;color:white}
+#resumePanel .resume-actions button:hover{filter:brightness(.97)}
+#resumePanel .resume-warning{color:#7d552b;font-size:12px}
+@media(max-width:740px){#resumePanel{padding:12px}#resumePanel .resume-actions button{flex:1;min-width:120px}#resumePanel h2{font-size:16px}}
+
+/* 브라우저 팝업 없이 백업 파일을 검토하고 복원하는 확인창 */
+#backupRestorePanel{display:none;margin-top:12px;border:2px solid #90b9d1;background:#eef7ff;border-radius:12px;padding:14px 16px;color:#20465c;line-height:1.6}
+#backupRestorePanel.open{display:block}
+#backupRestorePanel strong{display:block;font-size:15px;margin-bottom:4px}
+#backupRestorePanel .restore-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#backupRestorePanel .restore-buttons button{border:1px solid #b7cbd9;border-radius:8px;background:white;padding:10px 14px;font-size:14px;font-weight:700;color:#244563;cursor:pointer}
+#backupRestorePanel .restore-buttons button.primary{background:#117c7c;border-color:#117c7c;color:white}
+#backupRestorePanel .restore-buttons button:focus-visible{outline:3px solid #155e80;outline-offset:2px}
+/* 브라우저 팝업에 의존하지 않는 기록 초기화 확인창 */
+#resetConfirmPanel{display:none;margin-top:12px;border:2px solid #d68b64;background:#fff6ef;border-radius:12px;padding:14px 16px;color:#583723;line-height:1.65}
+#resetConfirmPanel.open{display:block}
+#resetConfirmPanel strong{font-size:15px;display:block;margin-bottom:4px}
+#resetConfirmPanel p{margin:5px 0 10px!important;color:#694832!important}
+#resetConfirmPanel .reset-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#resetConfirmPanel .reset-buttons button{border:1px solid #d1c1b6;border-radius:8px;background:white;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer;color:#33475b}
+#resetConfirmPanel .reset-buttons button.danger{background:#a33927;color:white;border-color:#a33927}
+#resetConfirmPanel button:focus-visible{outline:3px solid #155e80;outline-offset:2px}
+.surface-details{margin-top:12px;padding:12px 14px;border:1px solid #d9e3eb;border-radius:10px;background:#f5faf9;font-size:13px;line-height:1.6;color:#19395b;overflow-wrap:anywhere}.surface-details ul{margin:5px 0 10px;padding-left:19px}.surface-details strong{color:#087e83}.surface-note{font-size:11px;color:#526776;margin:7px 0 0}</style></head><body>
+<header><div class="in"><span class="tag">중학교 1학년 · 입체도형의 겉넓이와 부피 · 4차시 · TEST10</span><h1>용기 디자인 수학 실험실</h1><p>우리 주변의 용기는 왜 모양이 다를까?<br>직접 분류하고, AI의 제안은 수학으로 검증하자.</p></div></header>
+<main>
+<section id="resumePanel" aria-label="다음 차시에 이어서 하기">
+  <h2>📚 1~4차시 수업 기록 이어하기</h2>
+  <p><strong>1차시에 적은 내용을 2차시에도 그대로 사용할 수 있어요.</strong> 작성하는 즉시 이 기기에 자동 저장되며, 다음 수업에서 <strong>같은 QR 주소·같은 휴대폰·같은 브라우저</strong>로 접속하면 별도 조작 없이 자동으로 불러옵니다. 혹시 보이지 않을 때는 <strong>‘이 기기 기록 불러오기’</strong>를 누르세요.</p>
+  <p class="resume-state" id="progressSaveStatus" role="status" aria-live="polite">저장 상태 확인 중…</p>
+  <div class="resume-actions">
+    <button type="button" class="primary" onclick="manualSaveProgress()">💾 이 기기에 저장</button>
+    <button type="button" onclick="loadSavedProgress()">↩ 이 기기 기록 불러오기</button><button type="button" onclick="downloadRawRecord()">기존 저장 기록 그대로 백업</button>
+    <button type="button" onclick="downloadProgressBackup()">⬇️ 백업 파일 받기(.txt)</button>
+    <button type="button" onclick="document.getElementById('backupFileInput').click()">⬆️ 백업 불러오기</button>
+    <button type="button" onclick="clearDraft()">처음부터 다시 하기</button>
+  </div>
+  <div id="resetConfirmPanel" role="group" aria-label="기록 초기화 확인" aria-live="polite">
+    <strong>정말 처음부터 다시 시작할까요?</strong>
+    <p>이 기기에 저장된 1~4차시 기록과 화면의 입력 내용이 모두 삭제돼요. 미리 내려받은 백업(.txt) 파일은 삭제되지 않아요.</p>
+    <div class="reset-buttons">
+      <button type="button" onclick="cancelReset()">취소 · 기록 유지</button>
+      <button type="button" class="danger" onclick="confirmReset()">기록 모두 삭제하고 처음부터 시작</button>
+    </div>
+  </div>
+
+  <div id="backupRestorePanel" role="group" aria-label="백업 파일 불러오기 확인" aria-live="polite">
+    <strong>선택한 백업 기록을 불러올까요?</strong>
+    <p id="backupRestoreDescription">선택한 파일을 확인 중입니다.</p>
+    <p style="font-size:12px;color:#596c7e;margin:5px 0">불러오면 화면에 적힌 현재 내용이 백업 내용으로 바뀝니다. 파일은 삭제되지 않으며, 복원한 내용은 이 기기에 저장됩니다.</p>
+    <div class="restore-buttons">
+      <button type="button" onclick="cancelBackupRestore()">취소 · 현재 내용 유지</button>
+      <button type="button" class="primary" onclick="applyBackupRestore()">이 백업으로 기록 복원</button>
+    </div>
+  </div>
+  <input id="backupFileInput" type="file" accept=".txt,.json,text/plain,application/json" style="display:none" aria-label="저장된 수업 기록 백업 선택" onchange="importProgressBackup(event)">
+  <p class="resume-warning"><strong>저장 방법:</strong> ‘이 기기에 저장’은 현재 브라우저에 저장합니다(다운로드 파일이 생기지 않음). 다른 기기에서 사용하거나 만일에 대비하려면 ‘백업 파일 받기(.txt)’도 눌러 <strong>다운로드 폴더</strong>에 보관하세요. 불러올 때는 .txt와 이전 .json 모두 사용할 수 있어요.</p>
+  <p class="resume-warning">⚠️ 다른 기기·브라우저를 쓰거나 새 웹주소로 접속하면 자동으로 이어지지 않을 수 있어요. 매 차시가 끝날 때 <strong>‘백업 파일 받기(.txt)’</strong>로 사본을 보관하면 다음 차시에 불러올 수 있어요. 작성 중인 내용은 자동 전송되지 않으며, 4차시 제출 버튼을 눌러야 전송됩니다.</p>
+</section>
+<nav aria-label="수업 메뉴"><button class="active" data-tab="intro">1차시 · 관찰·질문</button><button data-tab="math">2차시 · 수학적 검증</button><button data-tab="ai">3차시 · AI·설계</button><button data-tab="share">4차시 · 발표·성찰</button></nav>
+<section id="intro" class="panel active">
+ <div class="card"><h2><span class="num">1</span>우리 주변의 용기는 왜 이렇게 생겼을까?</h2>
+<p>음료뿐 아니라 샴푸·세제·과자 용기도 자세히 살펴보자. <strong>닮은 입체도형으로 분류</strong>하고, 모양이 다른 이유를 추측해 보자.</p>
+<div class="obs-guide">🔎 <strong>탐정 미션</strong> — 용기는 모두 원기둥일까? 음료도 캔·페트병·종이팩처럼 여러 형태가 있어. 실제 모양이 복잡하면 <strong>가장 닮은 도형</strong>으로 단순화해 봐.</div>
+<div class="object-grid"><article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="둥근 음료수 캔 그림"><path d="M23 26v61c0 16 54 16 54 0V26" fill="#ccece7" stroke="#278b88" stroke-width="2.3"/><ellipse cx="50" cy="26" rx="27" ry="9" fill="#e8faf7" stroke="#278b88" stroke-width="2.3"/><path d="M23 88c7 13 47 13 54 0" fill="none" stroke="#278b88" stroke-width="2.3"/><rect x="25" y="51" width="50" height="22" fill="#e3afa7"/><text x="50" y="65" font-size="10" font-weight="bold" fill="#914f49" text-anchor="middle">DRINK</text></svg></div><h4>음료수 캔</h4><p>윗면과 옆면을 관찰해 보기</p><label for="obs-can">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-can" data-title="음료수 캔"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article>
+<article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="생수 페트병 그림"><rect x="39" y="11" width="22" height="14" rx="2" fill="#568aa4"/><path d="M39 25v7Q26 40 26 52v43q2 10 24 10t24-10V52Q74 40 61 32v-7" fill="#d9f1fa" stroke="#458ca5" stroke-width="2.2"/><rect x="26" y="58" width="48" height="27" rx="2" fill="#89bde3" opacity=".75"/><text x="50" y="75" font-size="9" font-weight="bold" fill="#205979" text-anchor="middle">WATER</text></svg></div><h4>생수 페트병</h4><p>몸통과 목의 모양을 함께 보기</p><label for="obs-pet">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-pet" data-title="생수 페트병"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article>
+<article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="각진 종이 우유팩 그림"><path d="M28 32h45v68H28z" fill="#dfe9f6" stroke="#537997" stroke-width="2.2"/><path d="M28 32l15-20h17l13 20z" fill="#fff0d5" stroke="#537997" stroke-width="2.2"/><path d="M43 12v20M60 12v20" stroke="#537997" stroke-width="1.5"/><rect x="31" y="53" width="39" height="27" fill="#a6cbe3"/><text x="50" y="70" font-size="10" font-weight="bold" fill="#315a83" text-anchor="middle">MILK</text></svg></div><h4>우유·주스팩</h4><p>몸통과 접힌 윗부분 살펴보기</p><label for="obs-carton">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-carton" data-title="우유·주스팩"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article>
+<article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="샴푸 용기 그림"><rect x="34" y="20" width="32" height="13" rx="3" fill="#5e8f8c"/><rect x="43" y="14" width="16" height="9" fill="#5e8f8c"/><path d="M51 14V8h22" fill="none" stroke="#5e8f8c" stroke-width="5" stroke-linecap="round"/><rect x="25" y="34" width="50" height="70" rx="10" fill="#eadcf3" stroke="#a178b2" stroke-width="2.5"/><rect x="29" y="61" width="42" height="29" rx="3" fill="#cfb4e0"/><text x="50" y="78" font-size="9" fill="#73518b" font-weight="bold" text-anchor="middle">SHAMPOO</text></svg></div><h4>샴푸 펌프 용기</h4><p>몸통과 펌프의 형태</p><label for="obs-shampoo">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-shampoo" data-title="샴푸 펌프 용기"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article>
+<article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="세제 용기 그림"><path d="M24 30h52l5 13v53q0 8-9 8H25q-8 0-8-8V43z" fill="#f5e5c8" stroke="#bf945d" stroke-width="2.2"/><rect x="34" y="17" width="30" height="15" rx="4" fill="#b7874d"/><rect x="29" y="51" width="43" height="34" rx="3" fill="#ffe3a2"/><text x="50" y="72" font-size="9" fill="#8c6935" font-weight="bold" text-anchor="middle">CLEAN</text></svg></div><h4>세제 용기</h4><p>몸통과 손잡이 부분 살펴보기</p><label for="obs-detergent">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-detergent" data-title="세제 용기"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article>
+<article class="object-card"><div class="object-visual"><svg viewBox="0 0 100 116" role="img" aria-label="길고 둥근 과자통 그림"><path d="M29 20h42v79c0 12-42 12-42 0z" fill="#fbe7be" stroke="#be9157" stroke-width="2.2"/><ellipse cx="50" cy="20" rx="21" ry="7" fill="#d7c1a0" stroke="#be9157" stroke-width="2.2"/><rect x="29" y="47" width="42" height="28" fill="#f6bd73"/><text x="50" y="65" font-size="9" fill="#8c552d" font-weight="bold" text-anchor="middle">SNACK</text></svg></div><h4>과자 원통 용기</h4><p>몸통과 뚜껑의 모양 살펴보기</p><label for="obs-tube">어떤 입체도형과 닮았을까?</label><select class="shape-pick" id="obs-tube" data-title="과자 원통 용기"><option value="">모양을 관찰하고 선택</option><option value="원기둥과 닮음">원기둥과 닮음</option><option value="직육면체와 닮음">직육면체와 닮음</option><option value="여러 도형 결합">여러 도형 결합</option><option value="단순화 어려움">단순화 어려움</option></select></article></div>
+<div class="obs-summary" aria-live="polite"><div><strong id="pickedCount">0 / 6</strong><small>분류 완료</small></div><div><strong id="roundCount">0</strong><small>원기둥과 닮음</small></div><div><strong id="boxCount">0</strong><small>직육면체와 닮음</small></div><div><strong id="otherCount">0</strong><small>결합·기타</small></div></div>
+<div class="mini-question"><strong>비교 질문</strong> — 음료수 캔은 둥근데 우유·주스팩은 왜 각진 경우가 있을까? 샴푸나 세제 용기는 왜 모양이 다양할까?</div>
+<div class="inpbox"><label for="guess">내 예상: 어떤 조건이 용기의 모양을 결정할까?</label><textarea id="guess" class="smalltextarea" placeholder="먼저 내 생각을 써 보세요. 예: 잡기 쉬운지, 진열할 때 자리를 적게 차지하는지…"></textarea></div>
+<div id="observeExtra"><h3>우리 주변에서 하나 더 찾아보기</h3><div class="controls"><div class="ctl"><label for="extraName">내가 찾은 용기</label><input id="extraName" type="text" placeholder="예: 로션병, 치약, 분무기"/></div><div class="ctl"><label for="extraType">가장 닮은 입체도형</label><select id="extraType"><option value="">모양 선택</option><option>원기둥과 닮음</option><option>직육면체와 닮음</option><option>여러 도형 결합</option><option>단순화 어려움</option></select></div></div></div>
+<div class="highlight"><strong>서로 생각 나누기</strong> — 모둠 친구와 분류 결과가 달랐던 용기 하나를 골라, <strong>왜 그렇게 보았는지</strong> 설명해 보자.</div>
+<div class="inpbox"><label for="peerGuess">친구의 생각을 듣고 새롭게 알게 된 점</label><textarea id="peerGuess" class="smalltextarea" placeholder="친구와 다르게 생각한 용기와 그 이유를 짧게 기록하세요."></textarea></div>
+</div>
+ <div class="card"><h3>AI에게 묻기 전에</h3><p>우리가 관찰하고 분류한 내용을 바탕으로 궁금한 점을 질문으로 만들어 보자. AI 답변은 근거를 확인해야 해.</p><div class="inpbox"><label for="firstq">내 질문</label><input id="firstq" type="text" placeholder="예: 캔은 둥글고 일부 샴푸·세제 용기는 각진 이유는 무엇일까?"/></div><div class="row"><button class="btn secondary" type="button" onclick="copyText(document.getElementById('firstq').value)">질문 복사</button><span class="muted">뤼튼·다른 AI 채팅창에 붙여넣어 사용</span></div><div class="inpbox"><label for="ai1">AI 답변에서 검토할 주장 1개</label><textarea id="ai1" class="smalltextarea" placeholder="AI가 설명한 내용 중 실제로 확인해 볼 것을 기록하세요."></textarea></div></div>
+</section>
+<section id="math" class="panel">
+ <div class="card"><h2><span class="num">2</span>두 용기의 수학적 효율을 비교하자</h2><p>아래 치수를 바꾸면 부피와 겉넓이가 자동 계산돼. <strong>두 그림은 같은 축척</strong>으로 그려져 입력값에 따른 크기와 비율도 비교할 수 있어.</p><div class="note">※ 계산에서는 뚜껑·바닥을 포함한 완전히 닫힌 <strong>원기둥 / 직육면체</strong>로 단순화해. 종이 접힘, 접착부, 병목, 두께, 제조 손실은 제외한 수학적 모형이야.</div></div>
+ <div class="same-scale">📐 A와 B의 그림은 같은 축척으로 표시되며, 실제 입체도형을 단순화한 모형입니다.</div><div class="grid">
+ <div class="card"><h3>기존 용기 <span class="pill">A</span></h3><div class="ctl"><label for="typeA">모양 선택</label><select id="typeA"><option value="box">직육면체</option><option value="cyl">원기둥</option><option value="cone">원뿔</option><option value="frustum">원뿔대</option><option value="tri">삼각뿔</option><option value="square">사각뿔</option><option value="sqfr">사각뿔대</option><option value="sphere">구</option></select></div><div class="controls" id="controlsA"></div><div class="drawing" id="visualA"></div><div class="formula" id="formulaA"></div><div class="metrics"><div class="metric"><span>부피</span><strong id="volumeA">–</strong><small> cm³</small></div><div class="metric"><span>겉넓이</span><strong id="areaA">–</strong><small> cm²</small></div></div><div class="surface-details" id="surfaceA"></div></div>
+ <div class="card"><h3>새 용기 <span class="pill">B</span></h3><div class="ctl"><label for="typeB">모양 선택</label><select id="typeB"><option value="cyl">원기둥</option><option value="box">직육면체</option><option value="cone">원뿔</option><option value="frustum">원뿔대</option><option value="tri">삼각뿔</option><option value="square">사각뿔</option><option value="sqfr">사각뿔대</option><option value="sphere">구</option></select></div><div class="controls" id="controlsB"></div><div class="drawing" id="visualB"></div><div class="formula" id="formulaB"></div><div class="metrics"><div class="metric"><span>부피</span><strong id="volumeB">–</strong><small> cm³</small></div><div class="metric"><span>겉넓이</span><strong id="areaB">–</strong><small> cm²</small></div></div><div class="surface-details" id="surfaceB"></div></div>
+ </div>
+ <div class="card"><div class="row noprint"><button class="btn accent" onclick="sameVolume()">새 용기의 부피를 A와 같게 맞추기</button><button class="btn secondary" onclick="resetSample()">예시 값으로 초기화</button></div><h3 style="margin-top:15px">수학적 비교 결과</h3><div class="compare"><div class="cmp"><small>A 대비 B의 부피 차이</small><strong id="diffV">–</strong><small>(변화율)</small></div><div class="cmp"><small>A 대비 B의 겉넓이 차이</small><strong id="diffS">–</strong><small>(변화율)</small></div><div class="cmp"><small>판단</small><div id="verdict" style="padding-top:10px;line-height:1.55;font-size:14px">–</div></div></div><div class="highlight">부피가 비슷해야 겉넓이를 공정하게 비교할 수 있어. <strong>겉넓이가 작다고 항상 사용하기 좋은 용기는 아니다.</strong></div></div>
+</section>
+<section id="ai" class="panel">
+ <div class="card"><h2><span class="num">3</span>AI는 제안하고, 우리는 검증한다</h2><p>먼저 우리 모둠이 원하는 개선 기준을 고르고 AI의 아이디어를 받자. 실제 AI는 별도의 서비스에서 사용해야 해.</p>
+ <div class="choice"><div class="option"><h4>① 부피</h4><p>담는 양을 충분히 유지할까?</p></div><div class="option"><h4>② 겉넓이</h4><p>재료가 덜 필요할까?</p></div><div class="option"><h4>③ 사용성</h4><p>잡기·쌓기·진열·운반이 편리할까?</p></div></div><h3 style="margin-top:18px">AI 질문 초안</h3><pre id="suggestedPrompt"></pre><div class="row"><button class="btn accent" onclick="copyText(document.getElementById('suggestedPrompt').innerText)">AI 질문 복사</button><span class="muted">뤼튼 등 AI에 직접 붙여넣기 (사이트 자체에는 AI 연결 없음)</span></div>
+ <div class="inpbox"><label for="aianswer">AI가 제안한 아이디어 중 하나</label><textarea id="aianswer" placeholder="예: 원기둥으로 바꾸거나 높이를 줄여 보라는 제안 ..."></textarea></div>
+ <div class="inpbox"><label for="aiinspect">우리 모둠의 판단: AI 제안을 그대로 채택할까? 이유는?</label><textarea id="aiinspect" placeholder="겉넓이와 부피를 직접 계산하여 확인한 근거를 쓰세요."></textarea></div><div class="status">💡 AI의 제안을 수학으로 확인하고 필요한 부분만 선택하거나 수정하는 것이 목표야.</div></div>
+ <div class="card"><h3>용기 설계 선택</h3><div class="inpbox"><label for="selectedDesign">우리가 최종 결정한 형태·치수</label><input type="text" id="selectedDesign" placeholder="예: 원기둥, 반지름 5 cm, 높이 12.7 cm"/></div><div class="inpbox"><label for="designWhy">이 설계를 선택한 이유 (수학적 근거 포함)</label><textarea id="designWhy" class="smalltextarea"></textarea></div></div>
+</section>
+<section id="share" class="panel">
+ <div class="card"><h2><span class="num">4</span>우리의 선택을 설명하자</h2><div class="highlight">발표할 때는 ‘어떤 용기를 어떻게 바꾸었는지 → 부피와 겉넓이가 어떻게 달라졌는지 → 왜 이 선택이 타당한지’ 순서로 말해 보자.</div><input id="classLabel" type="hidden"/><div class="inpbox"><label for="teamName">모둠 (숫자 입력)</label><input id="teamName" type="text" placeholder="예: 4, 10, 12모둠" autocomplete="off"/></div><div class="inpbox"><label for="peer">친구 모둠 발표에서 배운 점 또는 질문</label><textarea id="peer" class="smalltextarea" placeholder="다른 모둠의 디자인은 무엇을 더 고려했나요?"></textarea></div><div class="inpbox"><label for="reflection">처음 생각과 달라진 점 · AI를 그대로 믿지 않은 이유</label><textarea id="reflection" class="smalltextarea"></textarea></div><div class="two"><div class="inpbox"><label for="studentId">학번 (4~5자리, 예: 1102 또는 11002)</label><input id="studentId" type="text" inputmode="numeric" maxlength="5" placeholder="1102 또는 11002"/></div><div class="inpbox"><label for="studentName">이름</label><input id="studentName" type="text" maxlength="30" placeholder="이름"/></div></div><div class="row noprint"><button class="btn secondary" type="button" onclick="showReport()">화면에서 결과 확인</button><button class="btn accent" type="button" onclick="exportPdf()">📥 전체 기록 PDF 내려받기</button><button id="submitPdfButton" class="btn accent" type="button" onclick="submitPdf()">📤 선생님께 PDF 제출</button><button class="btn secondary" type="button" onclick="exportPdfPrint()">인쇄로 PDF 저장 (예비 방법)</button></div><div class="export-tip">📄 학번·이름·모둠(예: 1모둠)을 입력하고 선생님께 PDF 제출을 누르세요. 제출 버튼을 누를 때만 PDF와 제출 정보가 교사에게 전송됩니다. 개인 PDF 내려받기도 가능합니다.<div id="filePreview" role="status" aria-live="polite"></div><div id="submitStatus" role="status" aria-live="polite"></div></div></div>
+ <div class="card"><h3>수학적 판단 보고서</h3><div class="status" id="reportBox">위의 활동에서 숫자를 입력하고 '우리 모둠 결과 정리' 버튼을 누르면 이곳에 요약이 나타나.</div><div class="note" style="margin-top:12px">작성 중인 기록은 브라우저에 저장되며, 제출 버튼을 누르면 PDF와 제출 정보가 교사에게 전송됩니다. 다른 기기나 새 사이트 주소에서는 자동으로 이어지지 않으니 상단에서 백업 파일을 내려받으세요.</div><div class="row noprint" style="margin-top:10px"><span id="saveStatus" role="status">저장 상태 확인 중…</span><button class="btn secondary" type="button" onclick="clearDraft()">이 기기 작성 기록 초기화</button></div></div>
+</section>
+<div class="footer">중학교 수학 1 · 겉넓이·부피 활용 탐구 | 제공된 AI 융합 수업 사례의 주제·핵심 활동을 참고하여 별도로 제작한 수업용 도구 · 이 사이트는 외부 AI에 자동 연결되지 않음</div>
+</main>
+<article id="pdfReport" aria-label="제출용 용기 디자인 탐구 보고서"></article>
+<div id="saveToast" role="status" aria-live="polite"></div>
+<script>
+const S={A:{type:'box',w:10,d:10,h:10,r:5,a:10,b:5,q:2.5},B:{type:'cyl',w:10,d:10,h:1000/(Math.PI*25),r:5,a:10,b:5,q:2.5}};
+const f=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const fields={box:[['w','가로(cm)'],['d','세로(cm)'],['h','높이(cm)']],cyl:[['r','반지름(cm)'],['h','높이(cm)']],cone:[['r','밑면 반지름(cm)'],['h','수직 높이(cm)']],frustum:[['r','아랫면 반지름(cm)'],['q','윗면 반지름(cm)'],['h','수직 높이(cm)']],tri:[['a','정삼각형 밑면 한 변(cm)'],['h','수직 높이(cm)']],square:[['a','정사각형 밑면 한 변(cm)'],['h','수직 높이(cm)']],sqfr:[['a','아랫면 정사각형 한 변(cm)'],['b','윗면 정사각형 한 변(cm)'],['h','수직 높이(cm)']],sphere:[['r','반지름(cm)']]};
+const shapeNames={box:'직육면체',cyl:'원기둥',cone:'원뿔',frustum:'원뿔대',tri:'삼각뿔',square:'사각뿔',sqfr:'사각뿔대',sphere:'구'};
+const formulas={box:'V = 가로×세로×높이 / S = 2(가로×세로 + 가로×높이 + 세로×높이)',cyl:'V = πr²h / S = 2πr² + 2πrh',cone:'V = πr²h/3 / S = πr² + πr√(r²+h²)',frustum:'V = πh(R²+Rr+r²)/3 / S = π(R²+r²)+π(R+r)√(h²+(R-r)²)',tri:'V = √3·a²h/12 / S = √3·a²/4 + 3a√(h²+a²/12)/2',square:'V = a²h/3 / S = a²+2a√(h²+a²/4)',sqfr:'V = h(a²+ab+b²)/3 / S = a²+b²+2(a+b)√(h²+(a-b)²/4)',sphere:'V = 4πr³/3 / S = 4πr²'};
+const shapeDesc=v=>shapeNames[v.type]+' · '+fields[v.type].map(([k,l])=>l.replace('(cm)','')+' '+f(v[k])+' cm').join(', ');
+
+function calc(v){const {w,d,h,r,q,a,b}=v, P=Math.PI;switch(v.type){
+case 'box':return {vol:w*d*h,area:2*(w*d+w*h+d*h)};
+case 'cyl':return {vol:P*r*r*h,area:2*P*r*(r+h)};
+case 'cone':return {vol:P*r*r*h/3,area:P*r*(r+Math.hypot(r,h))};
+case 'frustum':return {vol:P*h*(r*r+r*q+q*q)/3,area:P*(r*r+q*q+(r+q)*Math.hypot(h,r-q))};
+case 'tri':return {vol:Math.sqrt(3)*a*a*h/12,area:Math.sqrt(3)*a*a/4+1.5*a*Math.hypot(h,a/Math.sqrt(12))};
+case 'square':return {vol:a*a*h/3,area:a*a+2*a*Math.hypot(h,a/2)};
+case 'sqfr':return {vol:h*(a*a+a*b+b*b)/3,area:a*a+b*b+2*(a+b)*Math.hypot(h,(a-b)/2)};
+case 'sphere':return {vol:4*P*r**3/3,area:4*P*r*r};}}
+
+
+function surfaceDetails(v){
+ const {w,d,h,r,q,a,b}=v,P=Math.PI,fmt=n=>f(n,3), cm=n=>fmt(n)+' cm', ar=n=>fmt(n)+' cm²';
+ const out={dims:[],parts:[]};
+ const dim=(label,n)=>out.dims.push(label+' = '+cm(n));
+ const part=(label,expr,n)=>out.parts.push(label+' = '+expr+' ≈ '+ar(n));
+ switch(v.type){
+ case 'box':
+ dim('가로',w);dim('세로',d);dim('높이',h);
+ part('윗면·밑면','2 × '+fmt(w)+' × '+fmt(d),2*w*d);
+ part('앞면·뒷면','2 × '+fmt(w)+' × '+fmt(h),2*w*h);
+ part('양쪽 옆면','2 × '+fmt(d)+' × '+fmt(h),2*d*h);break;
+ case 'cyl':
+ dim('반지름',r);dim('높이',h);dim('밑면 둘레',2*P*r);
+ part('윗면·밑면','2 × π × '+fmt(r)+'²',2*P*r*r);
+ part('옆면','2 × π × '+fmt(r)+' × '+fmt(h),2*P*r*h);break;
+ case 'cone':{
+ const l=Math.hypot(r,h);dim('반지름',r);dim('수직 높이',h);dim('모선(옆면의 빗변)',l);dim('밑면 둘레(전개도 부채꼴의 호)',2*P*r);
+ part('밑면','π × '+fmt(r)+'²',P*r*r);
+ part('옆면','π × '+fmt(r)+' × '+fmt(l),P*r*l);break;}
+ case 'frustum':{
+ const l=Math.hypot(h,r-q);dim('아랫면 반지름',r);dim('윗면 반지름',q);dim('수직 높이',h);dim('모선',l);dim('아랫면 둘레',2*P*r);dim('윗면 둘레',2*P*q);
+ part('아랫면','π × '+fmt(r)+'²',P*r*r);part('윗면','π × '+fmt(q)+'²',P*q*q);
+ part('옆면','π × ('+fmt(r)+' + '+fmt(q)+') × '+fmt(l),P*(r+q)*l);break;}
+ case 'tri':{
+ const t=Math.sqrt(3)*a/2, l=Math.hypot(h,t/3);dim('밑면 한 변',a);dim('수직 높이',h);dim('밑면 정삼각형의 높이',t);dim('옆면 삼각형의 높이(3개 동일)',l);
+ part('밑면','('+fmt(a)+' × '+fmt(t)+') ÷ 2',a*t/2);
+ part('옆면 1개','('+fmt(a)+' × '+fmt(l)+') ÷ 2',a*l/2);
+ part('옆면 3개','3 × ('+fmt(a)+' × '+fmt(l)+' ÷ 2)',3*a*l/2);break;}
+ case 'square':{
+ const l=Math.hypot(h,a/2);dim('밑면 한 변',a);dim('수직 높이',h);dim('옆면 삼각형의 높이(4개 동일)',l);
+ part('밑면',fmt(a)+'²',a*a);part('옆면 1개','('+fmt(a)+' × '+fmt(l)+') ÷ 2',a*l/2);
+ part('옆면 4개','4 × ('+fmt(a)+' × '+fmt(l)+' ÷ 2)',2*a*l);break;}
+ case 'sqfr':{
+ const l=Math.hypot(h,(a-b)/2);dim('아랫면 한 변',a);dim('윗면 한 변',b);dim('수직 높이',h);dim('옆면 사다리꼴의 높이(4개 동일)',l);
+ part('아랫면',fmt(a)+'²',a*a);part('윗면',fmt(b)+'²',b*b);
+ part('옆면 1개','('+fmt(a)+' + '+fmt(b)+') × '+fmt(l)+' ÷ 2',(a+b)*l/2);
+ part('옆면 4개','4 × ('+fmt(a)+' + '+fmt(b)+') × '+fmt(l)+' ÷ 2',2*(a+b)*l);break;}
+ case 'sphere':
+ dim('반지름',r);dim('지름',2*r);part('구의 겉넓이','4 × π × '+fmt(r)+'²',4*P*r*r);break;
+ }
+ out.total='전체 겉넓이 = '+f(calc(v).area)+' cm²';
+ return out;
+}
+function surfaceText(v){const d=surfaceDetails(v);return [...d.dims,...d.parts,d.total].join(' / ');}
+function renderSurface(v,id){
+ const d=surfaceDetails(v);
+ document.getElementById('surface'+id).innerHTML='<strong>겉넓이를 구할 때 필요한 치수</strong><ul>'+d.dims.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul><strong>면별 넓이 계산</strong><ul>'+d.parts.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul><strong>'+escapeHtml(d.total)+'</strong><p class="surface-note">닫힌 입체도형 기준 · 수직 높이와 옆면 높이는 다를 수 있어요. 계산은 반올림 전 값으로 진행해요.</p>';
+}
+
+function projectedSize(v){
+ if(v.type==='box')return {w:v.w+0.55*v.d,h:v.h+0.32*v.d};
+ if(v.type==='sphere')return {w:2*v.r,h:2*v.r};
+ if(['tri','square','sqfr'].includes(v.type)){const a=Math.max(v.a,v.type==='sqfr'?v.b:0);return {w:1.75*a,h:v.h+.42*a}}
+ const r=Math.max(v.r,v.type==='frustum'?v.q:0);return {w:2*r,h:v.h+.54*r};
+}
+function sharedScale(){const a=projectedSize(S.A), b=projectedSize(S.B);return Math.min(292/Math.max(a.w,b.w),178/Math.max(a.h,b.h));}
+function draw(v,id,scale){
+ if(!['box','cyl'].includes(v.type))return drawExtra(v,id,scale);
+ const ink='#087e83', top='#e5f7f5', front='#b7e4dd', side='#68b9b2';
+ const svgOpen=`<svg viewBox="0 0 340 245" width="100%" height="245" role="img" aria-label="입력한 치수에 비례하는 ${v.type==='box'?'직육면체':'원기둥'} 그림. 용기 A와 B는 같은 축척입니다.">`;
+ if(v.type==='box'){
+  const W=v.w*scale, H=v.h*scale, dx=v.d*.55*scale,dy=v.d*.32*scale;
+  const x=(340-W-dx)/2, y=208-H;
+  const pt=(a,b)=>`${a.toFixed(2)},${b.toFixed(2)}`;
+  const topPoly=[pt(x,y),pt(x+dx,y-dy),pt(x+W+dx,y-dy),pt(x+W,y)].join(' ');
+  const sidePoly=[pt(x+W,y),pt(x+W+dx,y-dy),pt(x+W+dx,208-dy),pt(x+W,208)].join(' ');
+  const caption=`가로 ${f(v.w)} · 세로 ${f(v.d)} · 높이 ${f(v.h)} cm`;
+  return svgOpen+`<defs><linearGradient id="boxfront-${id}" x1="0" x2="1"><stop stop-color="#cff2ec"/><stop offset="1" stop-color="${front}"/></linearGradient></defs>`+
+  `<polygon points="${topPoly}" fill="${top}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`+
+  `<polygon points="${sidePoly}" fill="${side}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`+
+  `<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="url(#boxfront-${id})" stroke="${ink}" stroke-width="2"/>`+
+  `<text x="170" y="234" text-anchor="middle" fill="#365c6a" font-size="12.5" font-weight="600">${caption}</text></svg>`;
+ }
+ const rx=v.r*scale, ry=Math.max(1,rx*.27), cx=170, base=208-ry, topY=base-v.h*scale;
+ const caption=`지름 ${f(2*v.r)} · 높이 ${f(v.h)} cm`;
+ return svgOpen+`<defs><linearGradient id="cylfront-${id}" x1="0" x2="1"><stop stop-color="#d1f3ed"/><stop offset=".55" stop-color="#a7ded5"/><stop offset="1" stop-color="#70beb8"/></linearGradient></defs>`+
+ `<path d="M ${cx-rx} ${topY} L ${cx-rx} ${base} A ${rx} ${ry} 0 0 0 ${cx+rx} ${base} L ${cx+rx} ${topY} Z" fill="url(#cylfront-${id})" stroke="${ink}" stroke-width="2"/>`+
+ `<path d="M ${cx-rx} ${base} A ${rx} ${ry} 0 0 1 ${cx+rx} ${base}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".48"/>`+
+ `<ellipse cx="${cx}" cy="${topY}" rx="${rx}" ry="${ry}" fill="#dff7f2" stroke="${ink}" stroke-width="2"/>`+
+ `<text x="170" y="234" text-anchor="middle" fill="#365c6a" font-size="12.5" font-weight="600">${caption}</text></svg>`;
+}
+function drawExtra(v,id,s){
+ const cx=170, base=208-Math.max(v.type==='frustum'?v.q*.27*s:0,['cone','frustum'].includes(v.type)?v.r*.27*s:0), h=v.h*s, ink='#087e83', fill='#b7e4dd';
+ let body='';
+ if(v.type==='sphere'){const r=v.r*s;body=`<circle cx="170" cy="${base-r}" r="${r}" fill="${fill}"/><ellipse cx="170" cy="${base-r}" rx="${r}" ry="${r*.27}" fill="none" stroke-dasharray="4 4"/>`}
+ else if(['cone','frustum'].includes(v.type)){
+ const r=v.r*s,q=v.type==='cone'?0:v.q*s,y=base-h;
+ body=`<path d="M${cx-q} ${y} L${cx-r} ${base} A${r} ${r*.27} 0 0 0 ${cx+r} ${base} L${cx+q} ${y} Z" fill="${fill}"/><path d="M${cx-r} ${base} A${r} ${r*.27} 0 0 1 ${cx+r} ${base}" fill="none" stroke-dasharray="4 4"/>`;
+ if(q>0)body+=`<ellipse cx="${cx}" cy="${y}" rx="${q}" ry="${q*.27}" fill="#e5f7f5"/>`;
+ }else{
+ const isTri=v.type==='tri', isFr=v.type==='sqfr';
+ // Orthographic oblique projection of actual horizontal base vertices.
+ const unit=isTri?[[-.5,-Math.sqrt(3)/6],[.5,-Math.sqrt(3)/6],[0,Math.sqrt(3)/3]]:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];
+ const project=(a,y)=>unit.map(([x,z])=>[(x+.75*z)*a*s,-y*s-.42*z*a*s]);
+ const bot0=project(v.a,0), top0=isFr?project(v.b,v.h):unit.map(()=>[0,-h]);
+ const all=bot0.concat(top0), xs=all.map(p=>p[0]), ys=all.map(p=>p[1]);
+ const ox=170-(Math.min(...xs)+Math.max(...xs))/2, oy=204-Math.max(...ys);
+ const shift=p=>[p[0]+ox,p[1]+oy], bot=bot0.map(shift), top=top0.map(shift);
+ const apex=shift([0,-h]), mid=shift([0,0]);
+ const pts=x=>x.map(p=>p.map(n=>n.toFixed(2)).join(',')).join(' ');
+ const line=(a,b,color=ink,dash='',width=1.5)=>`<path d="M${pts([a])} L${pts([b])}" fill="none" stroke="${color}" stroke-width="${width}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`;
+ const face=(i,color)=>{const j=(i+1)%bot.length;return `<polygon points="${pts(isFr?[bot[i],bot[j],top[j],top[i]]:[bot[i],bot[j],apex])}" fill="${color}"/>`};
+ body+=face(1,'#68b9b2')+face(0,fill);
+ if(isFr)body+=`<polygon points="${pts(top)}" fill="#e5f7f5"/>`;
+ // Draw hidden edges AFTER opaque faces so that the full base remains legible.
+ for(let i=2;i<bot.length;i++)body+=line(bot[i],bot[(i+1)%bot.length],ink,'5 4');
+ if(!isTri)body+=line(bot[3],isFr?top[3]:apex,ink,'5 4');
+ const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ const fm=midpoint(bot[0],bot[1]), ft=isFr?midpoint(top[0],top[1]):apex;
+ body+=line(apex,mid,'#365c6a','4 4',1.7)+line(ft,fm,'#c26718','5 3',1.8);
+ body+=`<circle cx="${mid[0]}" cy="${mid[1]}" r="2" fill="#365c6a" stroke="none"/>`;
+
+ }
+ return `<svg viewBox="0 0 340 245" width="100%" height="245" role="img" aria-label="${shapeNames[v.type]} 모형"><g stroke="${ink}" stroke-width="2" stroke-linejoin="round">${body}</g><text x="170" y="225" text-anchor="middle" font-size="12" fill="#365c6a">${shapeNames[v.type]} · 같은 축척</text></svg>`;
+}
+function updateObservation(){
+ let total=0, round=0,box=0,other=0;
+ document.querySelectorAll('.shape-pick').forEach(node=>{if(node.value){total++;if(node.value==='원기둥과 닮음')round++;else if(node.value==='직육면체와 닮음')box++;else other++;}});
+ document.getElementById('pickedCount').textContent=total+' / 6';
+ document.getElementById('roundCount').textContent=round;
+ document.getElementById('boxCount').textContent=box;
+ document.getElementById('otherCount').textContent=other;
+}
+function makeControls(id){let v=S[id];document.getElementById('type'+id).value=v.type;document.getElementById('controls'+id).innerHTML=fields[v.type].map(([k,label])=>`<div class="ctl"><label for="${id}${k}">${label}</label><input id="${id}${k}" type="number" min="0.1" max="999" step="0.1" value="${v[k].toFixed(2)}" aria-label="${label}"></div>`).join('');fields[v.type].forEach(([k])=>document.getElementById(id+k).addEventListener('input',(e)=>{const z=parseFloat(e.target.value);if(z>0){v[k]=z;render()}else{document.getElementById('verdict').innerText='모든 길이는 0보다 커야 해.'}}))}
+function changeType(id){S[id].type=document.getElementById('type'+id).value;makeControls(id);render();saveDraft()}
+function render(){const scale=sharedScale();for(const id of ['A','B']){let v=S[id],r=calc(v);document.getElementById('visual'+id).innerHTML=draw(v,id,scale);document.getElementById('volume'+id).innerText=f(r.vol);document.getElementById('area'+id).innerText=f(r.area);document.getElementById('formula'+id).innerText=formulas[v.type];renderSurface(v,id)} let A=calc(S.A),B=calc(S.B),vd=100*(B.vol/A.vol-1),sd=100*(B.area/A.area-1);document.getElementById('diffV').innerText=(vd>=0?'+':'')+f(vd)+'%';document.getElementById('diffS').innerText=(sd>=0?'+':'')+f(sd)+'%';document.getElementById('verdict').innerText=Math.abs(vd)>5?'부피 차이가 5%보다 커요. 비슷하게 맞춘 뒤 비교해 봐.':sd<0?'부피가 비슷하고 B의 겉넓이가 더 작아요. 사용 편의성도 확인해 봐.':sd>0?'부피가 비슷하지만 B의 겉넓이가 더 커요.':'부피·겉넓이가 거의 비슷해요.';document.getElementById('suggestedPrompt').innerText=`중학교 1학년 수학 탐구를 하고 있어요. 기존 용기 A는 ${shapeNames[S.A.type]}이고 부피는 약 ${f(A.vol)} cm³, 겉넓이는 약 ${f(A.area)} cm²입니다. 담는 양을 비슷하게 유지하면서 재료의 양과 보관·운반·사용 편의성을 고려한 다른 용기 아이디어 3개를 제안해 주세요. 단, 정답이나 결론을 대신 정하지 말고 장단점과 학생이 직접 검증할 질문을 알려 주세요.`}
+function sameVolume(){let v=S.B, A=calc(S.A).vol; if(v.type==='sphere')v.r=Math.cbrt(3*A/(4*Math.PI));else v.h*=A/calc(v).vol;makeControls('B');render();saveDraft()}
+function resetSample(){Object.assign(S.A,{type:'box',w:10,d:10,h:10,r:5,a:10,b:5,q:2.5});Object.assign(S.B,{type:'cyl',w:10,d:10,h:1000/(Math.PI*25),r:5,a:10,b:5,q:2.5});makeControls('A');makeControls('B');render();saveDraft()}
+async function copyText(t){if(!t.trim()){alert('먼저 내용을 입력해 주세요.');return}try{await navigator.clipboard.writeText(t);alert('복사했어요. AI 채팅창에 붙여 넣어 보세요.')}catch(e){let x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove();alert('복사했어요.')}}
+function finalReportEntries(){
+ const A=calc(S.A),B=calc(S.B),t=k=>getVal(k)||'미작성';
+ const pct=(x,y)=> (y>=x?'+':'')+f((y/x-1)*100)+'%';
+ return [
+ ['기존 용기 A',shapeDesc(S.A)+' / 부피 '+f(A.vol)+' cm³ / 겉넓이 '+f(A.area)+' cm²'],
+ ['새 용기 B',shapeDesc(S.B)+' / 부피 '+f(B.vol)+' cm³ / 겉넓이 '+f(B.area)+' cm²'],
+ ['수학적 비교','부피 변화 '+pct(A.vol,B.vol)+' / 겉넓이 변화 '+pct(A.area,B.area)],
+ ['처음 예상',t('guess')],['친구와 새롭게 알게 된 점',t('peerGuess')],
+ ['1차시 AI 질문',t('firstq')],['검토할 AI 주장',t('ai1')],
+ ['3차시 AI의 제안',t('aianswer')],['학생의 검토',t('aiinspect')],
+ ['최종 선택한 설계',t('selectedDesign')],['설계를 선택한 수학적 이유',t('designWhy')],
+ ['친구 모둠 발표에서 배운 점 또는 질문',t('peer')],
+ ['처음 생각과 달라진 점 · AI를 그대로 믿지 않은 이유',t('reflection')]
+ ];
+}
+function showReport(){
+ const box=document.getElementById('reportBox');
+ box.innerHTML='<strong>용기 디자인 수학적 판단 보고서</strong>'+finalReportEntries().map(([label,value])=>'<p><b>'+escapeHtml(label)+'</b> : '+escapeHtml(value)+'</p>').join('');
+ box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+// 기존 버전의 임시저장도 같은 웹주소에서 이어서 읽습니다.
+const DRAFT_KEY='digit-container-design-student-draft-2026-v1';
+const validTabs=['intro','math','ai','share'];
+let selectedTab='intro';
+let restoreBlocked=false;
+let lastReadRaw=null;
+const SAFETY_KEY=DRAFT_KEY+'-pre-upgrade-safety';
+function protectLegacy(raw){
+ if(raw && !localStorage.getItem(SAFETY_KEY))localStorage.setItem(SAFETY_KEY,raw);
+}
+
+function getVal(id){const n=document.getElementById(id);return n&&typeof n.value==='string'?n.value.trim():''}
+function readProgress(){
+  const inputs={};
+  document.querySelectorAll('main input[id],main select[id],main textarea[id]').forEach(n=>{
+    if(n.id==='backupFileInput'||n.id==='typeA'||n.id==='typeB'||/^([AB])([wdhrabq])$/.test(n.id))return;
+    if(typeof n.value==='string')inputs[n.id]=n.value;
+  });
+  return {format:'digit-container-progress',version:2,S:{A:{...S.A},B:{...S.B}},inputs,activeTab:selectedTab,timestamp:new Date().toISOString()};
+}
+function updateProgressStatus(message,warning=false){
+  const top=document.getElementById('progressSaveStatus');
+  const bottom=document.getElementById('saveStatus');
+  for(const el of [top,bottom])if(el){el.textContent=message;el.style.color=warning?'#ac421e':'#0d6560'}
+}
+function saveDraft(){
+  if(restoreBlocked){updateProgressStatus('⚠ 기존 기록 보호 중 · 불러오기 오류로 저장을 중단했습니다.',true);return false;}
+  try{
+    const current=localStorage.getItem(DRAFT_KEY);
+    if(current!==lastReadRaw){updateProgressStatus('⚠ 다른 페이지에서 기록이 변경되었습니다. 이 기기 기록 가져오기를 먼저 누르세요.',true);return false;}
+    protectLegacy(current);
+    const obj=readProgress();
+    const encoded=JSON.stringify(obj);
+    localStorage.setItem(DRAFT_KEY,encoded);
+    lastReadRaw=encoded;
+    updateProgressStatus('✓ 이 기기에 자동 저장됨 · '+new Date(obj.timestamp).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}));
+    return true;
+  }catch(e){updateProgressStatus('⚠ 자동저장 실패 · 백업 파일을 내려받아 보관하세요.',true);return false}
+}
+function openLessonTab(tab,scroll=false){
+  if(!validTabs.includes(tab))return;
+  selectedTab=tab;
+  document.querySelectorAll('nav button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));
+  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+function restoreFromObject(obj){
+  if(!obj||typeof obj!=='object'||!obj.S||typeof obj.S!=='object'||!obj.inputs||typeof obj.inputs!=='object')throw new Error('이 수업에서 만든 백업 파일 형식이 아닙니다.');
+  for(const id of ['A','B']){
+    const incoming=obj.S[id];
+    if(!incoming || !Object.prototype.hasOwnProperty.call(fields,incoming.type))continue;
+    const target=S[id];
+    for(const k of ['w','d','h','r','a','b','q']){
+      const n=Number(incoming[k]);
+      if(Number.isFinite(n)&&n>0&&n<10000)target[k]=n;
+    }
+    target.type=incoming.type;
+  }
+  for(const id of ['A','B'])makeControls(id);
+  const savedInputElements=document.querySelectorAll('main input[id],main select[id],main textarea[id]');
+  savedInputElements.forEach(n=>{
+    if(n.id==='backupFileInput'||n.id==='typeA'||n.id==='typeB'||/^([AB])([wdhrabq])$/.test(n.id))return;
+    if(Object.prototype.hasOwnProperty.call(obj.inputs,n.id) && typeof obj.inputs[n.id]==='string'){
+      const val=obj.inputs[n.id].slice(0,10000);
+      if(n.tagName==='SELECT' && !Array.from(n.options).some(o=>o.value===val))return;
+      n.value=val;
+    }
+  });
+  updateObservation();render();updateFilePreview();
+  openLessonTab(validTabs.includes(obj.activeTab)?obj.activeTab:'intro');
+}
+function restoreDraft(){
+  try{
+    const raw=localStorage.getItem(DRAFT_KEY);
+    lastReadRaw=raw;
+    if(!raw){updateProgressStatus('새로운 수업 기록입니다 · 입력하면 자동 저장됩니다.');return}
+    protectLegacy(raw);
+    const obj=JSON.parse(raw);
+    restoreFromObject(obj);
+    restoreBlocked=false;
+    const when=obj.timestamp?new Date(obj.timestamp):null;
+    const readable=when && Number.isFinite(when.getTime())?when.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'이전 수업';
+    updateProgressStatus('✓ '+readable+'에 저장한 기록을 불러왔어요 · 이어서 작성하세요.');
+  }catch(e){restoreBlocked=true;console.warn('수업 기록 복구 실패',e);updateProgressStatus('⚠ 이전 기록을 불러오지 못했어요. 백업 파일이 있다면 불러오세요.',true)}
+}
+let toastHideHandle;
+function notifySave(message, error=false){
+  const toast=document.getElementById('saveToast');
+  if(!toast)return;
+  toast.textContent=message;
+  toast.classList.toggle('error',error);
+  toast.classList.add('visible');
+  clearTimeout(toastHideHandle);
+  toastHideHandle=setTimeout(()=>toast.classList.remove('visible'),3500);
+}
+function manualSaveProgress(){
+  const result=saveDraft();
+  if(result){
+    const msg='✓ 저장 완료! 이 기기에 기록을 저장했어요. 다음 시간에 같은 주소로 접속하세요.';
+    updateProgressStatus(msg);
+    notifySave('✅ 저장 완료 · 다음 차시에 이어서 할 수 있어요.');
+  }else{
+    notifySave('⚠️ 이 브라우저에서는 저장할 수 없어요. 백업 파일(.txt)을 내려받으세요.',true);
+  }
+}
+function downloadRawRecord(){
+ try{
+  const raw=localStorage.getItem(DRAFT_KEY)||localStorage.getItem(SAFETY_KEY);
+  if(!raw)throw Error('저장된 기록이 없습니다.');
+  const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='기존_수업기록_원본백업.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ }catch(e){notifySave(e.message,true)}
+}
+function downloadProgressBackup(){
+  saveDraft();
+  const obj=readProgress();
+  const raw=JSON.stringify(obj,null,2);
+  const blob=new Blob(['\uFEFF'+raw],{type:'text/plain;charset=utf-8'});
+  const link=document.createElement('a');
+  const cls=derivedClass().replace(/[^0-9a-zA-Z가-힣_-]/g,'').slice(0,20)||'학급';
+  const team=getVal('teamName').replace(/[^0-9a-zA-Z가-힣_-]/g,'').slice(0,20)||'모둠';
+  const date=new Date().toISOString().slice(0,10);
+  link.href=URL.createObjectURL(blob);
+  link.download=`용기탐구_${cls}_${team}_${date}_백업.txt`;
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+  updateProgressStatus('✓ 백업 파일(.txt) 다운로드 요청 완료 · 휴대폰/PC의 다운로드 폴더를 확인하세요.');
+  notifySave('✅ 백업 파일(.txt) 내려받기 · 다운로드 폴더를 확인하세요.');
+}
+let stagedBackup=null;
+function hideBackupRestorePanel(){
+  const panel=document.getElementById('backupRestorePanel');
+  if(panel)panel.classList.remove('open');
+  const fileInput=document.getElementById('backupFileInput');
+  if(fileInput)fileInput.value='';
+}
+function cancelBackupRestore(){
+  stagedBackup=null;
+  hideBackupRestorePanel();
+  notifySave('백업 복원을 취소했어요. 현재 기록은 그대로 유지됩니다.');
+}
+function applyBackupRestore(){
+  if(!stagedBackup){notifySave('먼저 백업 파일을 선택해 주세요.',true);return}
+  const data=stagedBackup.data;
+  try{
+    protectLegacy(localStorage.getItem(DRAFT_KEY));
+    restoreFromObject(data);
+    lastReadRaw=localStorage.getItem(DRAFT_KEY);
+    restoreBlocked=false;
+    if(!saveDraft())throw new Error('이 브라우저에 기록을 저장할 수 없습니다.');
+    stagedBackup=null;
+    hideBackupRestorePanel();
+    updateProgressStatus('✓ 백업 기록 복원 완료 · 1~4차시 내용이 다시 나타났습니다.');
+    notifySave('✅ 백업 복원 완료! 작성한 내용을 확인해 보세요.');
+    document.querySelector('nav').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    console.error('백업 복원 실패',err);
+    updateProgressStatus('⚠ 복원 오류: '+err.message,true);
+    notifySave('⚠️ 불러오는 중 오류가 생겼어요. 다시 시도해 주세요.',true);
+  }
+}
+async function importProgressBackup(ev){
+  const file=ev.target.files?.[0];
+  if(!file)return;
+  stagedBackup=null;
+  hideBackupRestorePanel();
+  try{
+    if(file.size>1024*1024)throw new Error('백업 파일이 너무 큽니다(1MB 초과).');
+    let dataText;
+    if(typeof file.text==='function')dataText=await file.text();
+    else dataText=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsText(file,'UTF-8');
+    });
+    const data=JSON.parse(String(dataText).replace(/^\uFEFF/,''));
+    if(!data || typeof data!=='object' || !data.S || typeof data.S!=='object' || !data.inputs || typeof data.inputs!=='object'){
+      throw new Error('이 수업에서 저장한 백업(.txt 또는 .json) 파일이 아닙니다.');
+    }
+    // 수정된 웹버전과 기존 버전의 학생 기록 형식을 함께 지원합니다.
+    const count=Object.values(data.inputs).filter(v=>typeof v==='string' && v.trim()).length;
+    stagedBackup={data,fileName:file.name};
+    document.getElementById('backupRestoreDescription').textContent=`선택한 파일: ${file.name} · 기록된 항목 ${count}개. 이 파일의 수업 내용을 복원할까요?`;
+    const panel=document.getElementById('backupRestorePanel');
+    panel.classList.add('open');
+    panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+    const apply=panel.querySelector('button.primary');
+    if(apply)apply.focus({preventScroll:true});
+    updateProgressStatus('백업 파일 확인 완료 · 아래의 “이 백업으로 기록 복원”을 누르면 복원됩니다.');
+  }catch(e){
+    console.error('백업 파일 읽기 실패',e);
+    stagedBackup=null;
+    updateProgressStatus('⚠ 백업 불러오기 실패 · '+e.message,true);
+    notifySave('⚠️ 백업 파일을 읽지 못했어요. '+e.message,true);
+  }finally{
+    // 같은 파일을 여러 번 선택해도 change 이벤트가 다시 발생하도록 합니다.
+    ev.target.value='';
+  }
+}
+
+function loadSavedProgress(){
+ try{
+  const raw=localStorage.getItem(DRAFT_KEY);
+  if(!raw){lastReadRaw=null;notifySave('이 기기에 저장된 기록이 없어요. 백업 파일이 있다면 불러오세요.',true);return}
+  protectLegacy(raw);
+  restoreFromObject(JSON.parse(raw));
+  lastReadRaw=raw;
+  restoreBlocked=false;
+  const when=JSON.parse(raw).timestamp;
+  updateProgressStatus('✓ 저장 기록을 다시 불러왔어요 · '+(when?new Date(when).toLocaleString('ko-KR'):'이전 기록'));
+  notifySave('✅ 이 기기에 저장한 1~4차시 기록을 불러왔어요.');
+ }catch(e){restoreBlocked=true;notifySave('저장 기록 복구 오류: '+e.message,true);updateProgressStatus('⚠ 복구 오류: '+e.message,true);console.error(e)}
+}
+function clearDraft(){
+  // HTMLSpace·휴대폰 웹뷰에서는 기본 confirm 팝업이 안 뜰 수 있어요.
+  // 그래서 페이지 내부의 확인 패널로 대체합니다.
+  const panel=document.getElementById('resetConfirmPanel');
+  if(!panel)return;
+  panel.classList.add('open');
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const action=panel.querySelector('button.danger');
+  if(action)action.focus({preventScroll:true});
+  notifySave('기록을 삭제하려면 아래의 빨간 확인 버튼을 한 번 더 눌러 주세요.');
+}
+function cancelReset(){
+  const panel=document.getElementById('resetConfirmPanel');
+  if(panel)panel.classList.remove('open');
+  notifySave('취소했어요. 기존 기록을 그대로 유지합니다.');
+}
+function confirmReset(){
+  if(restoreBlocked){notifySave('기존 기록 보호 중이므로 초기화를 중단했습니다.',true);return;}
+  // 여기서만 기록을 삭제하고, reload()를 하지 않아서 이전 입력값이
+  // 브라우저의 자동 폼 복원으로 다시 나타나는 상황도 방지합니다.
+  try{protectLegacy(localStorage.getItem(DRAFT_KEY));localStorage.removeItem(DRAFT_KEY);lastReadRaw=null;}catch(e){
+    notifySave('⚠ 저장 내용을 지우지 못했어요. 브라우저 저장 설정을 확인해 주세요.',true);
+    return;
+  }
+  document.querySelectorAll('main input[id],main select[id],main textarea[id]').forEach(el=>{
+    if(el.id==='backupFileInput'){el.value='';return;}
+    if(el.id==='typeA'||el.id==='typeB'||/^([AB])([wdhrabq])$/.test(el.id))return;
+    if(el.tagName==='SELECT'){
+      // 도형 분류 선택지는 첫 번째 '모양 선택' 값으로 초기화
+      el.selectedIndex=0;
+    }else if(el.type==='checkbox'||el.type==='radio'){
+      el.checked=false;
+    }else{
+      el.value='';
+    }
+  });
+  Object.assign(S.A,{type:'box',w:10,d:10,h:10,r:5,a:10,b:5,q:2.5});
+  Object.assign(S.B,{type:'cyl',w:10,d:10,h:1000/(Math.PI*25),r:5,a:10,b:5,q:2.5});
+  makeControls('A');makeControls('B');
+  updateObservation();render();updateFilePreview();
+  openLessonTab('intro',false);
+  document.getElementById('pdfReport').innerHTML='';
+  document.getElementById('reportBox').textContent='작성한 내용을 바탕으로 4차시에서 수학적 판단 보고서를 만들 수 있어요.';
+  document.getElementById('resetConfirmPanel').classList.remove('open');
+  stagedBackup=null;
+  hideBackupRestorePanel();
+  updateProgressStatus('✓ 전체 기록 초기화 완료 · 처음부터 새로 작성할 수 있어요.');
+  notifySave('✅ 1~4차시 기록이 초기화되었어요. 새로운 탐구를 시작하세요.');
+  // 비어 있는 상태를 새로 자동저장하지 않음. 다음 입력부터 자동저장.
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const line=(label,raw)=>`<div class="pdf-line"><strong>${escapeHtml(label)}</strong> ${escapeHtml((raw||'').trim()||'미작성')}</div>`;
+function pdfGroup(title,inner){return `<section class="pdf-group"><h3>${escapeHtml(title)}</h3>${inner}</section>`}
+function buildPrintReport(){
+ const A=calc(S.A),B=calc(S.B),name=shapeDesc;
+ const selected=[...document.querySelectorAll('.shape-pick')].map(n=>line(n.dataset.title||n.id,n.value||'미선택')).join('');
+ const volPct=100*(B.vol/A.vol-1),areaPct=100*(B.area/A.area-1);
+ const summary=`<table class="pdf-metrics"><thead><tr><th>비교</th><th>기존 용기 A</th><th>새 용기 B</th></tr></thead><tbody><tr><th>모양과 치수</th><td>${escapeHtml(name(S.A))}</td><td>${escapeHtml(name(S.B))}</td></tr><tr><th>부피</th><td>${f(A.vol)} cm³</td><td>${f(B.vol)} cm³</td></tr><tr><th>겉넓이</th><td>${f(A.area)} cm²</td><td>${f(B.area)} cm²</td></tr></tbody></table>`;
+ document.getElementById('pdfReport').innerHTML=`
+ <h1 class="pdf-title">용기 디자인 수학 탐구 보고서</h1>
+ <div class="pdf-subtitle">D.I.G.I.T · 4차시 활동 기록 | ${escapeHtml(derivedClass()||'학급 미기재')} · ${escapeHtml(getVal('teamName')||'모둠 미기재')} | 출력일 ${new Date().toLocaleDateString('ko-KR')}</div>
+ ${pdfGroup('제출자 정보',line('학번:',getVal('studentId'))+line('이름:',getVal('studentName')))}
+  ${pdfGroup('1차시 · 생활 속 용기 관찰과 질문',selected+line('직접 찾은 용기:',getVal('extraName'))+line('닮은 모양:',getVal('extraType'))+line('처음 예상:',getVal('guess'))+line('친구 의견에서 알게 된 점:',getVal('peerGuess'))+line('내가 AI에 던진 질문:',getVal('firstq'))+line('AI 답변에서 검토할 주장:',getVal('ai1')))}
+ ${pdfGroup('2차시 · 겉넓이와 부피를 이용한 검증',summary+line('A의 겉넓이 계산 치수 및 과정:',surfaceText(S.A))+line('B의 겉넓이 계산 치수 및 과정:',surfaceText(S.B))+line('A 대비 B의 부피 변화:',(volPct>=0?'+':'')+f(volPct)+'%')+line('A 대비 B의 겉넓이 변화:',(areaPct>=0?'+':'')+f(areaPct)+'%')+line('도구가 안내한 비교 판단:',document.getElementById('verdict').innerText))}
+ ${pdfGroup('3차시 · AI 제안 검토와 우리 모둠의 설계',line('AI가 제안한 아이디어:',getVal('aianswer'))+line('AI 제안에 대한 우리의 판단과 근거:',getVal('aiinspect'))+line('최종 선택한 용기:',getVal('selectedDesign'))+line('이 설계를 선택한 수학적 이유:',getVal('designWhy')))}
+ ${pdfGroup('4차시 · 공유와 성찰',line('친구 모둠 발표에서 알게 된 점:',getVal('peer'))+line('처음 생각에서 달라진 점과 AI 판단:',getVal('reflection')))}
+ ${pdfGroup('4차시 · 수학적 판단 보고서 (최종 정리)',finalReportEntries().map(([label,value])=>line(label+':',value)).join(''))}
+ <p class="pdf-footer">학생이 작성한 내용과 입력 치수를 토대로 생성한 기록입니다. 제출 버튼을 이용하면 교사에게 전송됩니다.</p>`;
+}
+function exportPdfPrint(){saveDraft();buildPrintReport();try{window.print()}catch(e){notifySave("인쇄 기능을 사용할 수 없어요. PDF 파일 내려받기를 사용해 주세요.",true)}}
+/* PDF 다운로드 함수는 아래에 정의됩니다. */
+/* Download a multi-page PDF generated entirely on-device (no CDN, no font download).
+   Korean characters are rendered with the browser's own fonts on page canvases. */
+function getPdfData(){
+ const n=v=>String(v||'').trim()||'미작성';
+ const a=calc(S.A),b=calc(S.B);
+ const fmtShape=shapeDesc;
+ const obs=[...document.querySelectorAll('.shape-pick')].map(x=>[x.dataset.title||x.id,n(x.value)]);
+ const pct=(x,y)=>`${y>=x?'+':''}${f((y/x-1)*100)}%`;
+ return [
+  {title:'제출자 정보',entries:[['학번',n(getVal('studentId'))],['이름',n(getVal('studentName'))],['모둠',n(getVal('teamName'))]]},
+   {title:'1차시 · 생활 속 용기 관찰과 질문', entries:[...obs,['직접 찾은 용기',n(getVal('extraName'))],['닮은 모양',n(getVal('extraType'))],['처음 예상',n(getVal('guess'))],['친구와 비교해 알게 된 점',n(getVal('peerGuess'))],['AI에게 한 질문',n(getVal('firstq'))],['AI 답변에서 검토할 주장',n(getVal('ai1'))]]},
+  {title:'2차시 · 부피와 겉넓이 검증', entries:[['기존 용기 A',fmtShape(S.A)],['A의 부피 / 겉넓이',`${f(a.vol)} cm³ / ${f(a.area)} cm²`],['A의 겉넓이 계산 치수 및 과정',surfaceText(S.A)],['새 용기 B',fmtShape(S.B)],['B의 부피 / 겉넓이',`${f(b.vol)} cm³ / ${f(b.area)} cm²`],['B의 겉넓이 계산 치수 및 과정',surfaceText(S.B)],['A 대비 B 부피 변화',pct(a.vol,b.vol)],['A 대비 B 겉넓이 변화',pct(a.area,b.area)],['도구가 안내한 비교 판단',n(document.getElementById('verdict').innerText)]]},
+  {title:'3차시 · AI 제안 검증과 우리 모둠의 설계',entries:[['AI 제안',n(getVal('aianswer'))],['우리 모둠의 판단과 수학적 근거',n(getVal('aiinspect'))],['최종 선택한 용기',n(getVal('selectedDesign'))],['설계를 선택한 이유',n(getVal('designWhy'))]]},
+  {title:'4차시 · 발표와 성찰',entries:[['친구 모둠 발표에서 알게 된 점',n(getVal('peer'))],['처음과 달라진 생각 / AI 판단',n(getVal('reflection'))]]},
+  {title:'4차시 · 수학적 판단 보고서 (최종 정리)',entries:finalReportEntries()}
+ ];
+}
+function makePdfPages(){
+ const W=1240,H=1754,L=83,R=83,BOTTOM=115,MAXW=W-L-R;
+ const pages=[];let canvas,ctx,y,pageNo=0;
+ const font='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif';
+ function nextPage(){
+  canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+  ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);pageNo++;pages.push(canvas);y=88;
+  ctx.fillStyle='#176e78';ctx.fillRect(L,y,7,51);
+  ctx.fillStyle='#143e5b';ctx.font=`bold 40px ${font}`;
+  ctx.fillText('용기 디자인 수학 탐구 보고서',L+24,y+40);y+=78;
+  ctx.font=`21px ${font}`;ctx.fillStyle='#62798b';
+  const metadata=`D.I.G.I.T · 1~4차시 | ${derivedClass()||'학급 미기재'} · ${getVal('teamName')||'모둠 미기재'} | ${new Date().toLocaleDateString('ko-KR')}`;
+  ctx.fillText(metadata,L,y);y+=42;
+  ctx.strokeStyle='#cddde5';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();y+=37;
+ }
+ function ensure(n){if(y+n>H-BOTTOM)nextPage()}
+ function breakLines(text,maxWidth){
+  let out=[];
+  for(const par of String(text||'').replace(/\r/g,'').split('\n')){
+   if(!par){out.push('');continue}
+   let line='';
+   for(const char of Array.from(par)){
+    if(ctx.measureText(line+char).width>maxWidth && line){out.push(line);line=char}else line+=char;
+   }
+   if(line)out.push(line);
+  }
+  return out.length?out:[''];
+ }
+ function section(title){
+  ensure(190);ctx.fillStyle='#e8f4f3';ctx.fillRect(L,y,MAXW,63);
+  ctx.fillStyle='#0c6368';ctx.font=`bold 29px ${font}`;ctx.fillText(title,L+18,y+42);y+=81;
+ }
+ function entry(label,value){
+  ctx.font=`bold 23px ${font}`;
+  const ll=breakLines(label,MAXW-25);
+  ctx.font=`23px ${font}`;
+  const vs=breakLines(value,MAXW-36);
+  ensure((ll.length+vs.length)*34+27);
+  ctx.fillStyle='#1c4f65';ctx.font=`bold 22px ${font}`;
+  for(const ln of ll){ctx.fillText(ln,L+4,y+22);y+=32;ensure(42)}
+  ctx.fillStyle='#283644';ctx.font=`23px ${font}`;
+  for(const ln of vs){ensure(34);ctx.fillStyle='#283644';ctx.font=`23px ${font}`;ctx.fillText(ln,L+22,y+24);y+=34}
+  y+=13;
+  ctx.strokeStyle='#edf1f4';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(L+6,y);ctx.lineTo(W-R-6,y);ctx.stroke();y+=17;
+ }
+ nextPage();
+ for(const group of getPdfData()){
+  section(group.title);
+  for(const [label,val] of group.entries)entry(label,val);
+  y+=20;
+ }
+ for(let i=0;i<pages.length;i++){
+  const c=pages[i],x=c.getContext('2d');
+  x.strokeStyle='#d1e0e3';x.lineWidth=2;x.beginPath();x.moveTo(L,H-82);x.lineTo(W-R,H-82);x.stroke();
+  x.fillStyle='#647c8d';x.font=`20px ${font}`;
+  x.fillText('D.I.G.I.T · 용기 디자인 탐구 기록',L,H-49);
+  x.textAlign='right';x.fillText(`${i+1} / ${pages.length}`,W-R,H-49);x.textAlign='left';
+ }
+ return pages;
+}
+function pdfBinaryFromCanvases(canvases){
+ const enc=new TextEncoder(), entries=[], offsets=[0];let length=0;
+ function push(part){const v=typeof part==='string'?enc.encode(part):part;entries.push(v);length+=v.length}
+ function obj(id,head,binary){offsets[id]=length;push(`${id} 0 obj\n${head}`);if(binary){push(`\nstream\n`);push(binary);push(`\nendstream`)}push('\nendobj\n')}
+ const pages=canvases.length;
+ push('%PDF-1.4\n%PDF-generated\n');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ const pageIds=canvases.map((_,i)=>5+i*3);
+ obj(2,`<< /Type /Pages /Kids [${pageIds.map(i=>i+' 0 R').join(' ')}] /Count ${pages} >>`);
+ for(let i=0;i<pages;i++){
+  const imgId=3+i*3,contId=4+i*3,pageId=5+i*3,c=canvases[i];
+  const raw=atob(c.toDataURL('image/jpeg',0.88).split(',')[1]);
+  const jpeg=new Uint8Array(raw.length);for(let j=0;j<raw.length;j++)jpeg[j]=raw.charCodeAt(j);
+  obj(imgId,`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>`,jpeg);
+  const body=enc.encode('q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n');
+  obj(contId,`<< /Length ${body.length} >>`,body);
+  obj(pageId,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contId} 0 R >>`);
+ }
+ const xref=length,total=3*pages+3;
+ push(`xref\n0 ${total}\n0000000000 65535 f \n`);
+ for(let id=1;id<total;id++)push(`${String(offsets[id]).padStart(10,'0')} 00000 n \n`);
+ push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(entries,{type:'application/pdf'});
+}
+function exportPdf(){
+ try{
+  saveDraft();
+  const pdf=pdfBinaryFromCanvases(makePdfPages());
+  const cls=(derivedClass()||'학급').replace(/[^0-9a-zA-Z가-힣_-]/g,'').slice(0,18);
+  const team=(getVal('teamName')||'모둠').replace(/[^0-9a-zA-Z가-힣_-]/g,'').slice(0,18);
+  const link=document.createElement('a');const url=URL.createObjectURL(pdf);
+  link.href=url;link.download=studentInfo(false)?.filename||`용기디자인_${cls}_${team}_1-4차시.pdf`;
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),120000);
+  notifySave('✅ PDF 파일을 내려받았어요. 다운로드 폴더를 확인해 주세요.');
+  updateProgressStatus('✓ PDF 파일 다운로드 요청 완료 · 파일 이름: '+link.download);
+ }catch(err){console.error(err);notifySave('⚠ PDF 다운로드가 되지 않아요. 아래 인쇄로 PDF 저장 버튼을 이용해 주세요.',true)}
+}
+
+
+// 교사용 Apps Script 웹 앱 배포 URL을 아래 따옴표 사이에 붙여 넣으세요.
+const SUBMIT_URL = 'https://script.google.com/a/macros/g.gne.go.kr/s/AKfycby5TWcmeCkankBq-_p6sMYq3UIsv_ZZ_tZikcPra730knWq4SoeCkpqjOci6c7XyzKqlg/exec';
+function parseStudentId(id){
+ const m=String(id).match(/^([1-3])(\d{1,2})(\d{2})$/);
+ if(!m||Number(m[2])<1||Number(m[3])<1)return null;
+ return {grade:Number(m[1]),cls:Number(m[2]),num:Number(m[3])};
+}
+function derivedClass(){const x=parseStudentId(getVal('studentId'));return x?x.grade+'학년 '+x.cls+'반':getVal('classLabel');}
+function studentInfo(strict=true){
+ const id=getVal('studentId'),name=getVal('studentName').trim(),team=getVal('teamName').match(/^\s*(\d{1,4})\s*(?:모둠)?\s*$/);
+ const x=parseStudentId(id);
+ if(!x||!name||name.length>30||/[\\/:*?"<>|\r\n]/.test(name)||!team||Number(team[1])<1||Number(team[1])>9999){if(strict)throw Error('학번 4~5자리, 이름, 모둠(1~9999)을 확인하세요.');return null;}
+ const group=Number(team[1]),cls=x.cls;
+ return {id,name,group,cls,filename:`${group}모둠${id}${name}.pdf`};
+}
+async function submitPdf(){
+ const status=document.getElementById('submitStatus'),btn=document.getElementById('submitPdfButton');
+ let popup,form;
+ const show=(message,color)=>{status.textContent=message;status.style.cssText='display:block;padding:14px;margin-top:12px;border:2px solid '+color+';border-radius:8px;font-weight:bold;color:'+color;};
+ try{
+ const info=studentInfo();
+ if(!confirm(`${info.filename}\n${info.cls}반 폴더로 제출할까요?`))return;
+ popup=window.open('','digit_submit_'+Date.now());
+ if(!popup)throw Error('팝업이 차단되었습니다. 팝업을 허용한 뒤 다시 제출하세요.');
+ popup.document.body.textContent='PDF 생성 중입니다. 이 창을 닫지 마세요.';
+ btn.disabled=true;show('PDF 생성 및 전송 중…','#145d72');
+ const pdf=pdfBinaryFromCanvases(makePdfPages());
+ if(pdf.size>8*1024*1024)throw Error('PDF가 8MB를 넘습니다. PDF 내려받기를 이용하세요.');
+ const encoded=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(Error('PDF 읽기 실패'));r.readAsDataURL(pdf)});
+ const nonce=crypto.randomUUID();
+ if(popup.closed)throw Error('제출 창이 닫혔습니다.');
+ form=document.createElement('form');form.method='POST';form.action=SUBMIT_URL;form.target=popup.name;form.hidden=true;
+ for(const [k,v] of Object.entries({...info,nonce,pdf:encoded})){const el=document.createElement('input');el.type='hidden';el.name=k;el.value=v;form.append(el)}
+ document.body.append(form);form.submit();
+ show('전송 요청 완료 · 새로 열린 제출 결과 창에서 저장 성공 또는 실패를 확인하세요. 결과 확인 전에는 다시 제출하지 마세요.','#145d72');
+ }catch(e){if(popup&&!popup.closed)popup.close();show('제출 실패: '+(e.message||'오류 발생'),'#a83228');alert('제출 실패: '+(e.message||'오류 발생'));}
+ finally{btn.disabled=false;if(form)form.remove();}
+}
+
+function updateFilePreview(){const p=document.getElementById('filePreview');const info=studentInfo(false);if(p)p.textContent=info?`저장 위치: ${info.cls}반 / ${info.filename}`:'학번·이름·모둠을 입력하면 저장 위치와 파일명이 표시됩니다.';}
+window.addEventListener('beforeprint',buildPrintReport);
+
+function escapeHtml(x){return x.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{openLessonTab(b.dataset.tab,true);}));for(const id of ['A','B']){document.getElementById('type'+id).addEventListener('change',()=>changeType(id));makeControls(id)}document.querySelectorAll('.shape-pick').forEach(n=>n.addEventListener('change',updateObservation));updateObservation();render();restoreDraft();updateFilePreview();document.addEventListener('input',updateFilePreview);document.addEventListener('change',updateFilePreview);document.addEventListener('input',e=>{if(e.target.id!=='backupFileInput')saveDraft()});document.addEventListener('change',e=>{if(e.target.id!=='backupFileInput')saveDraft()});
+window.addEventListener('pageshow',e=>{if(e.persisted)restoreDraft()});
+window.addEventListener('storage',e=>{if(e.key===DRAFT_KEY)updateProgressStatus('다른 페이지에서 저장한 최신 기록이 있습니다. 이 기기 기록 불러오기를 누르세요.');});
+</script></body></html>
